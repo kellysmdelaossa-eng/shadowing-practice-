@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Estudio de Shadowing en Inglés — IPA Americano y Tiempos Verbales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven palette */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Shared semantic & focus tokens */
+      --positive: #3b6e4c;
+      --positive-bg: #e5f0e8;
+      --warning: #9c6a24;
+      --warning-bg: #f6efe2;
+      --error-bg: #f7e9e7;
+      --focus: #3c5a6e;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Header */
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 62ch;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Hairline panel */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Daily Goal Widget */
+    .goal-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .goal-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .ring-svg { width: 56px; height: 56px; flex-shrink: 0; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--outline-variant); stroke-width: 5; }
+    .ring-fill {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .ring-fill.done { stroke: var(--positive); }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .goal-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .tag.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag.slate {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--on-primary-container); border-color: var(--on-primary-container); }
+    .btn-sage {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-sage:hover:not(:disabled) { background: var(--positive); border-color: var(--positive); }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-sm { min-height: 36px; padding: 0 0.75rem; font-size: 0.8125rem; }
+
+    /* Form Controls */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      padding: 0.625rem 0.75rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .select { padding-right: 2rem; }
+    .textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+
+    /* Segmented mode tabs */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      min-height: 38px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stack { display: grid; gap: var(--space-lg); }
+
+    /* Grammar Formula Bar */
+    .grammar-card {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .grammar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .grammar-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-mono {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--primary);
+    }
+
+    /* Story & Sentences */
+    .story-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .story-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .story-title strong { font-weight: 600; }
+
+    .sentence-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sentence-card {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .sentence-card.active-sentence {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .sentence-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .sentence-words {
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      flex: 1;
+    }
+    .word-btn {
+      display: inline-block;
+      background: transparent;
+      border: 0;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 4px;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .word-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+    .word-btn.selected { background: var(--primary); color: var(--on-primary); }
+    .word-btn.speaking { background: var(--surface-container); color: var(--secondary); font-weight: 600; }
+    .word-btn.fb-ok { background: var(--positive-bg); color: var(--positive); }
+    .word-btn.fb-warn { background: var(--warning-bg); color: var(--warning); text-decoration: underline wavy var(--warning); text-underline-offset: 3px; }
+    .word-btn.fb-bad { background: var(--error-bg); color: var(--error); text-decoration: underline wavy var(--error); text-underline-offset: 3px; }
+
+    .sentence-ipa {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+      letter-spacing: 0.01em;
+    }
+    .sentence-es {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .sentence-actions {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .icon-btn:hover { background: var(--surface-container-high); }
+
+    /* Audio & Shadowing Studio Controls */
+    .studio-controls {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .speed-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Mic Feedback Panel */
+    .feedback-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .score-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .big-score {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .transcript-preview {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      min-height: 44px;
+    }
+
+    /* IPA Inspector (Right Column) */
+    .ipa-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .ipa-word {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .ipa-transcription {
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .phoneme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .phoneme-tile {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background: var(--background);
+      display: grid;
+      gap: 2px;
+    }
+    .phoneme-sym {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .phoneme-code {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .phoneme-tip {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* IPA Chart Quick Reference */
+    .chart-tabs {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-sm);
+    }
+    .ipa-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: var(--space-xs);
+    }
+    .ipa-chip {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 6px 8px;
+      background: var(--background);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 1px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ipa-chip:hover { background: var(--primary-container); }
+    .ipa-chip strong { font-size: 1rem; color: var(--primary); }
+    .ipa-chip span { font-size: 0.75rem; color: var(--on-surface); }
+    .ipa-chip small { font-size: 0.6875rem; color: var(--secondary); }
+
+    /* Custom Text Section */
+    .hidden { display: none !important; }
+
+    /* Inline Notice / Status */
+    .status-note {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-note.warn { background: var(--warning-bg); color: var(--warning); }
+    .status-note.err { background: var(--error-bg); color: var(--error); }
+    .status-note.ok { background: var(--positive-bg); color: var(--positive); }
+
+    /* Footer */
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 920px) {
+      .topbar { grid-template-columns: 1fr; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .controls-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-md) var(--space-sm); }
+      .controls-bar { grid-template-columns: 1fr; }
+      .speed-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+      .panel { padding: var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & 10-Minute Daily Goal -->
+    <header class="topbar">
+      <div>
+        <span class="label">Práctica diaria de inglés americano</span>
+        <h1 class="headline">Estudio de <strong>Shadowing y Fonética IPA</strong></h1>
+        <p class="caption-sage">Escucha con dictado adaptable, repite en voz alta para recibir evaluación palabra por palabra y explora la pronunciación General American.</p>
+      </div>
+
+      <section class="panel goal-panel" aria-label="Meta diaria de práctica">
+        <div class="goal-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 60 60" aria-hidden="true">
+            <circle class="ring-track" cx="30" cy="30" r="24"></circle>
+            <circle id="goal-ring-fill" class="ring-fill" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+          </svg>
+          <div>
+            <span class="label">Meta diaria (10:00 min)</span>
+            <div id="timer-display" class="timer-readout">00:00</div>
+            <div class="goal-meta" style="margin-top:4px;">
+              <span id="goal-badge" class="tag">En progreso</span>
+              <span id="streak-badge" class="tag slate">Racha: 0 días</span>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-timer-toggle" class="btn btn-primary btn-sm" onclick="toggleTimer()">Iniciar reloj</button>
+          <button type="button" id="btn-export" class="btn btn-sm" onclick="exportProgress()">Exportar</button>
+          <button type="button" id="btn-reset" class="btn btn-sm" onclick="handleReset(this)">Reiniciar</button>
+        </div>
+      </section>
+    </header>
+
+    <!-- Source Mode + Generator Controls -->
+    <section class="panel" aria-label="Configuración de historia y tiempo verbal">
+      <div class="story-toolbar" style="padding-bottom: var(--space-md); margin-bottom: var(--space-md);">
+        <div class="mode-switch" role="tablist" aria-label="Modo de texto">
+          <button type="button" role="tab" id="tab-stories" class="mode-btn active" aria-selected="true" onclick="switchSourceMode('stories')">Historias coherentes</button>
+          <button type="button" role="tab" id="tab-custom" class="mode-btn" aria-selected="false" onclick="switchSourceMode('custom')">Texto personalizado</button>
+        </div>
+        <div class="btn-row">
+          <label class="label" for="select-voice" style="display:inline; margin-right:4px;">Voz US:</label>
+          <select id="select-voice" class="select" style="width:auto; min-width:170px; min-height:36px; padding:4px 28px 4px 10px; font-size:0.8125rem;" onchange="onVoiceChange(this.value)"></select>
+          <button type="button" id="btn-toggle-es" class="btn btn-sm" onclick="toggleSpanish()">Ocultar español</button>
+          <button type="button" id="btn-toggle-ipa-lines" class="btn btn-sm" onclick="toggleInlineIpa()">Mostrar IPA en frases</button>
+        </div>
+      </div>
+
+      <!-- Story Generator Filters -->
+      <div id="story-controls" class="controls-bar">
+        <div class="field">
+          <label class="label" for="select-theme">Tema del relato</label>
+          <select id="select-theme" class="select" onchange="onFilterChange()">
+            <option value="everyday">Anécdotas cotidianas</option>
+            <option value="ministories">Minicuentos</option>
+            <option value="discoveries">Descubrimientos</option>
+            <option value="news">Noticias breves</option>
+            <option value="curious">Chismes e historias curiosas</option>
+            <option value="science">Ciencia</option>
+            <option value="study">Estudio y aprendizaje</option>
+            <option value="motherhood">Maternidad y familia</option>
+            <option value="food">Alimentación y cocina</option>
+            <option value="wellness">Ejercicio y bienestar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="select-tense">Tiempo verbal (16 estructuras)</label>
+          <select id="select-tense" class="select" onchange="onFilterChange()"></select>
+        </div>
+        <div class="field">
+          <label class="label" for="select-polarity">Forma de oración</label>
+          <select id="select-polarity" class="select" onchange="onFilterChange()">
+            <option value="aff">Afirmativa</option>
+            <option value="neg">Negativa</option>
+            <option value="int">Interrogativa</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="label">Nueva variación</span>
+          <button type="button" class="btn btn-sage" onclick="nextStoryVariation()">Generar otra historia</button>
+        </div>
+      </div>
+
+      <!-- Custom Text Panel -->
+      <div id="custom-controls" class="hidden" style="display:grid; gap:var(--space-md);">
+        <div class="field">
+          <label class="label" for="custom-en-input">Pega o escribe cualquier texto o diálogo en inglés para practicar shadowing, IPA y traducción</label>
+          <textarea id="custom-en-input" class="textarea" placeholder="Ejemplo: My family gathers for dinner every Sunday. My grandma arrives first with fresh bread."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="loadCustomText()">Cargar texto en el estudio</button>
+          <button type="button" class="btn" onclick="loadSampleCustom()">Cargar ejemplo dominical</button>
+          <span class="label">Cada palabra se convierte en botón con IPA americano y traducción automática al español.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Studio -->
+    <main class="workspace-grid">
+      <!-- Left: Practice Canvas + Dictation + Mic Feedback -->
+      <div class="stack">
+        <!-- Grammar Structure Card -->
+        <section id="grammar-panel" class="panel grammar-card" aria-label="Estructura gramatical activa">
+          <div class="grammar-header">
+            <h2 id="grammar-name" class="grammar-title">Presente simple · Afirmativa</h2>
+            <span id="grammar-group-tag" class="tag">Presente</span>
+          </div>
+          <p id="grammar-use" style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);"></p>
+          <div class="formula-box">
+            <div id="grammar-formula" class="formula-mono"></div>
+            <div id="grammar-example" style="font-size:0.875rem; color:var(--on-surface);"></div>
+          </div>
+        </section>
+
+        <!-- Active Story / Text Cards -->
+        <section class="panel" aria-label="Área de práctica de shadowing">
+          <div class="story-toolbar">
+            <div>
+              <span id="story-theme-label" class="label">Anécdotas cotidianas · Relato coherente</span>
+              <h2 id="story-heading" class="story-title">Sunday Bread with <strong>Grandma</strong></h2>
+            </div>
+            <span id="story-word-count" class="tag slate">0 palabras</span>
+          </div>
+
+          <div id="sentence-container" class="sentence-list"></div>
+
+          <!-- Audio Dictation & Shadowing Controls -->
+          <div class="studio-controls">
+            <div class="speed-row">
+              <label class="label" for="speed-slider">Velocidad de dictado</label>
+              <input type="range" id="speed-slider" class="range-input" min="0.6" max="1.4" step="0.05" value="0.95" oninput="syncSpeedFromSlider(this.value)">
+              <input type="number" id="speed-number" class="input" min="0.6" max="1.4" step="0.05" value="0.95" style="width:82px; min-height:36px; padding:4px 8px; font-family:var(--font-mono); font-size:0.875rem;" aria-label="Velocidad numérica" oninput="syncSpeedFromNumber(this.value)">
+              <span id="speed-label" class="tag">0.95×</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-play-all" class="btn btn-primary" onclick="playFullText(false)">Escuchar todo</button>
+              <button type="button" id="btn-play-shadow" class="btn btn-sage" onclick="playFullText(true)">Dictado por pausas (Shadowing)</button>
+              <button type="button" id="btn-stop-audio" class="btn" onclick="stopAudio()">Detener audio</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-mic-toggle" class="btn btn-primary" onclick="toggleMicRecording()">Grabar mi voz (Micrófono)</button>
+              <button type="button" id="btn-replay-mine" class="btn hidden" onclick="playMyRecording()">Escuchar mi grabación</button>
+              <button type="button" id="btn-drill-hard" class="btn hidden" onclick="listenHardWords()">Repasar palabras en rojo/ámbar</button>
+            </div>
+
+            <div id="speech-status" class="status-note hidden"></div>
+          </div>
+
+          <!-- Word-by-Word Pronunciation Feedback -->
+          <div id="feedback-section" class="feedback-box">
+            <div class="score-strip">
+              <div>
+                <span class="label">Evaluación palabra por palabra</span>
+                <div id="accuracy-score" class="big-score">—</div>
+              </div>
+              <div class="btn-row">
+                <span class="tag done">Correcta</span>
+                <span class="tag" style="background:var(--warning-bg); color:var(--warning);">Revisar</span>
+                <span class="tag" style="background:var(--error-bg); color:var(--error);">Repetir / Omitida</span>
+              </div>
+            </div>
+            <div id="transcript-box" class="transcript-preview">Pulsa «Grabar mi voz» y lee en voz alta el texto o la frase seleccionada. Si tu navegador no admite reconocimiento de voz, también puedes escribir lo que pronunciaste abajo para evaluar palabra por palabra.</div>
+            <div style="display:flex; gap:var(--space-sm); align-items:end; flex-wrap:wrap;">
+              <div class="field" style="flex:1; min-width:200px;">
+                <label class="label" for="manual-spoken-input">Simulador / respaldo manual (opcional si no usas micrófono)</label>
+                <input type="text" id="manual-spoken-input" class="input" placeholder="Escribe o dicta aquí para comparar contra el texto activo">
+              </div>
+              <button type="button" class="btn" onclick="evaluateManualText()">Evaluar texto</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: General American IPA Inspector + Reference Chart -->
+      <aside class="stack" aria-label="Inspector fonético y tabla IPA">
+        <section class="panel">
+          <span class="label">Inspector Fonético · General American IPA</span>
+          <div class="ipa-hero" style="margin-top:var(--space-xs);">
+            <h2 id="inspector-word" class="ipa-word">Haz clic en cualquier palabra</h2>
+            <span id="inspector-ipa" class="ipa-transcription">/klɪk/</span>
+          </div>
+          <div class="btn-row" style="margin-top:var(--space-sm);">
+            <button type="button" id="btn-speak-word-slow" class="btn btn-primary btn-sm" onclick="speakInspectedWord(0.65)">Escuchar lento (0.65×)</button>
+            <button type="button" id="btn-speak-word-norm" class="btn btn-sm" onclick="speakInspectedWord(1.0)">Normal (1.0×)</button>
+            <span id="inspector-source-tag" class="tag">American IPA Chart</span>
+          </div>
+          <p id="inspector-es-word" style="margin:var(--space-sm) 0 0; font-size:0.9375rem; color:var(--secondary); font-weight:500;"></p>
+          <div id="phoneme-breakdown" class="phoneme-grid"></div>
+        </section>
+
+        <!-- American IPA Chart Reference -->
+        <section class="panel">
+          <span class="label">Referencia rápida · American IPA Chart</span>
+          <h3 class="grammar-title" style="margin:var(--space-xs) 0 var(--space-sm);">Consonantes (animales) y vocales (colores)</h3>
+          <div class="chart-tabs" role="tablist" aria-label="Categorías del American IPA Chart">
+            <button type="button" class="btn btn-sm" id="ipa-tab-vowels" onclick="renderIpaChartTab('vowels')">Vocales (Colores)</button>
+            <button type="button" class="btn btn-sm" id="ipa-tab-diphthongs" onclick="renderIpaChartTab('diphthongs')">Diptongos</button>
+            <button type="button" class="btn btn-sm" id="ipa-tab-consonants" onclick="renderIpaChartTab('consonants')">Consonantes (Animales)</button>
+            <button type="button" class="btn btn-sm" id="ipa-tab-rules" onclick="renderIpaChartTab('rules')">Convenciones</button>
+          </div>
+          <div id="ipa-chart-body"></div>
+        </section>
+
+        <!-- Daily Session Log -->
+        <section class="panel">
+          <span class="label">Registro de práctica de hoy</span>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-md); margin-top:var(--space-sm);">
+            <div>
+              <span class="label">Sesiones completadas</span>
+              <div id="stat-sessions" class="big-score">0</div>
+            </div>
+            <div>
+              <span class="label">Precisión promedio</span>
+              <div id="stat-avg-acc" class="big-score">—</div>
+            </div>
+          </div>
+          <p id="history-summary" class="caption-sage" style="font-size:0.875rem; margin-top:var(--space-sm);">Aún no hay intentos evaluados hoy. Escucha una historia y graba tu primer shadowing.</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer-note">
+      <span>Convenciones fonéticas fieles a AmericanIPAchart.com (sin /ʌ/ redundante; uso de /ˈə/, /ɹ/ y /ɝ/) y estructuras gramaticales basadas en la guía de tiempos verbales de British Council México.</span>
+      <span>Listo como archivo único autónomo para GitHub Pages (index.html).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. AMERICAN IPA CHART REFERENCE DATA (Grounded in AmericanIPAchart.com)
+    // =========================================================================
+    const IPA_CHART = {
+      vowels: [
+        { s: `i`, ex: `green`, ipa: `/ɡɹin/`, code: `Verde`, tip: `Vocal larga tensa, labios estirados.` },
+        { s: `ɪ`, ex: `pink`, ipa: `/pɪŋk/`, code: `Rosa`, tip: `Corta y relajada, entre i y e.` },
+        { s: `ɛ`, ex: `red`, ipa: `/ɹɛd/`, code: `Rojo`, tip: `E abierta corta, como en "bed".` },
+        { s: `æ`, ex: `black`, ipa: `/blæk/`, code: `Negro`, tip: `Abre boca como "a", lengua al frente como "e".` },
+        { s: `ɑ`, ex: `olive`, ipa: `/ˈɑlɪv/`, code: `Oliva`, tip: `A abierta profunda, mandíbula suelta.` },
+        { s: `ɔ`, ex: `orange`, ipa: `/ˈɔɹəndʒ/`, code: `Naranja`, tip: `O redondeada abierta (en muchas zonas GA se acerca a /ɑ/).` },
+        { s: `ʊ`, ex: `wood`, ipa: `/wʊd/`, code: `Madera`, tip: `U muy corta y relajada, labios apenas redondeados.` },
+        { s: `u`, ex: `blue`, ipa: `/blu/`, code: `Azul`, tip: `U tensa y redondeada.` },
+        { s: `ə`, ex: `purple / someone`, ipa: `/ˈsəmˌwən/`, code: `Schwa (Neutro)`, tip: `Sin /ʌ/: en sílaba átona es /ə/, y acentuada es /ˈə/ con más energía.` },
+        { s: `ɝ`, ex: `purple / nurse`, ipa: `/ˈpɝpəl/`, code: `Morado (R-colored)`, tip: `Vocal neutra con la lengua curvada hacia atrás sin tocar el paladar.` }
+      ],
+      diphthongs: [
+        { s: `eɪ`, ex: `gray`, ipa: `/ɡɹeɪ/`, code: `Gris`, tip: `Desliza de /e/ hacia /ɪ/.` },
+        { s: `aɪ`, ex: `white`, ipa: `/waɪt/`, code: `Blanco`, tip: `Desliza de /a/ abierta hacia /ɪ/.` },
+        { s: `ɔɪ`, ex: `turquoise`, ipa: `/ˈtɝkɔɪz/`, code: `Turquesa`, tip: `Desliza de /ɔ/ hacia /ɪ/.` },
+        { s: `aʊ`, ex: `brown`, ipa: `/bɹaʊn/`, code: `Marrón`, tip: `Desliza de /a/ hacia /ʊ/.` },
+        { s: `oʊ`, ex: `yellow`, ipa: `/ˈjɛloʊ/`, code: `Amarillo`, tip: `O americana: termina redondeando labios hacia /ʊ/.` }
+      ],
+      consonants: [
+        { s: `p`, ex: `pig`, ipa: `/pɪɡ/`, code: `Cerdo`, tip: `Explosiva sorda con aire (aspirada al inicio).` },
+        { s: `b`, ex: `bear`, ipa: `/bɛɹ/`, code: `Oso`, tip: `Explosiva sonora con ambos labios.` },
+        { s: `t`, ex: `tiger`, ipa: `/ˈtaɪɡɚ/`, code: `Tigre`, tip: `Explosiva sorda alveolar; entre vocales suena suave (flap).` },
+        { s: `d`, ex: `dog`, ipa: `/dɔɡ/`, code: `Perro`, tip: `Explosiva sonora con la punta de la lengua.` },
+        { s: `k`, ex: `cat`, ipa: `/kæt/`, code: `Gato`, tip: `Velar sorda con ligera aspiración.` },
+        { s: `ɡ`, ex: `goat`, ipa: `/ɡoʊt/`, code: `Cabra`, tip: `Velar sonora en la parte posterior.` },
+        { s: `f`, ex: `fox`, ipa: `/fɑks/`, code: `Zorro`, tip: `Dientes superiores sobre labio inferior, sin voz.` },
+        { s: `v`, ex: `vulture`, ipa: `/ˈvəltʃɚ/`, code: `Buitre`, tip: `Igual que /f/ pero vibrando las cuerdas vocales.` },
+        { s: `θ`, ex: `panther`, ipa: `/ˈpænθɚ/`, code: `Pantera (TH sorda)`, tip: `Punta de la lengua entre dientes, solo aire.` },
+        { s: `ð`, ex: `feather`, ipa: `/ˈfɛðɚ/`, code: `Pluma (TH sonora)`, tip: `Punta de la lengua entre dientes, con vibración.` },
+        { s: `s`, ex: `snake`, ipa: `/sneɪk/`, code: `Serpiente`, tip: `Silbido sordo sin vibración.` },
+        { s: `z`, ex: `zebra`, ipa: `/ˈzibɹə/`, code: `Cebra`, tip: `Zumbido sonoro como abeja.` },
+        { s: `ʃ`, ex: `sheep`, ipa: `/ʃip/`, code: `Oveja`, tip: `Sonido "sh" suave pidiendo silencio.` },
+        { s: `ʒ`, ex: `measure`, ipa: `/ˈmɛʒɚ/`, code: `Medida`, tip: `Como /ʃ/ pero con vibración vocal.` },
+        { s: `tʃ`, ex: `chicken`, ipa: `/ˈtʃɪkən/`, code: `Pollo`, tip: `Africada sorda como "ch" española.` },
+        { s: `dʒ`, ex: `giraffe`, ipa: `/dʒəˈɹæf/`, code: `Jirafa`, tip: `Africada sonora fuerte (j / g suave inglesa).` },
+        { s: `m`, ex: `monkey`, ipa: `/ˈməŋki/`, code: `Mono`, tip: `Nasal bilabial.` },
+        { s: `n`, ex: `narwhal`, ipa: `/ˈnɑɹwɑl/`, code: `Narval`, tip: `Nasal alveolar.` },
+        { s: `ŋ`, ex: `flamingo`, ipa: `/fləˈmɪŋɡoʊ/`, code: `Flamenco`, tip: `Nasal velar al final de "-ing", sin soltar "g" dura.` },
+        { s: `h`, ex: `horse`, ipa: `/hɔɹs/`, code: `Caballo`, tip: `Exhalación suave desde la garganta, nunca "j" fuerte.` },
+        { s: `l`, ex: `lion`, ipa: `/ˈlaɪən/`, code: `León`, tip: `Lengua en el paladar; al final suena oscura.` },
+        { s: `ɹ`, ex: `rabbit`, ipa: `/ˈɹæbət/`, code: `Conejo`, tip: `R americana: lengua recogida atrás sin vibrar ni tocar el paladar.` },
+        { s: `w`, ex: `wolf`, ipa: `/wʊlf/`, code: `Lobo`, tip: `Labios redondeados como "u" rápida.` },
+        { s: `j`, ex: `yak`, ipa: `/jæk/`, code: `Yak`, tip: `Semivocal como "i" rápida antes de vocal.` }
+      ]
+    };
+
+    const PHONEME_INFO = {};
+    [...IPA_CHART.vowels, ...IPA_CHART.diphthongs, ...IPA_CHART.consonants].forEach(p => {
+      PHONEME_INFO[p.s] = p;
+    });
+    PHONEME_INFO[`ɚ`] = { s: `ɚ`, ex: `brother`, ipa: `/ˈbɹəðɚ/`, code: `Schwa-R átona`, tip: `Versión átona de /ɝ/ en sílabas finales como -er.` };
+
+    // =========================================================================
+    // 2. CURATED GENERAL AMERICAN IPA DICTIONARY (Strict /ə/ no /ʌ/, /ɹ/, /ɝ/)
+    // =========================================================================
+    const IPA_DICT = {
+      i: `aɪ`, you: `ju`, he: `hi`, she: `ʃi`, it: `ɪt`, we: `wi`, they: `ðeɪ`,
+      my: `maɪ`, your: `jʊɹ`, his: `hɪz`, her: `hɝ`, its: `ɪts`, our: `aʊɹ`, their: `ðɛɹ`,
+      me: `mi`, him: `hɪm`, us: `əs`, them: `ðəm`, who: `hu`, what: `wət`, where: `wɛɹ`, when: `wɛn`, why: `waɪ`, how: `haʊ`,
+      a: `ə`, an: `ən`, the: `ðə`, this: `ðɪs`, that: `ðæt`, these: `ðiz`, those: `ðoʊz`,
+      am: `æm`, is: `ɪz`, are: `ɑɹ`, was: `wəz`, were: `wɝ`, be: `bi`, been: `bɪn`, being: `ˈbiɪŋ`,
+      do: `du`, does: `dəz`, did: `dɪd`, done: `dən`, doing: `ˈduɪŋ`,
+      have: `hæv`, has: `hæz`, had: `hæd`, having: `ˈhævɪŋ`,
+      will: `wɪl`, would: `wʊd`, not: `nɑt`, can: `kæn`, could: `kʊd`, should: `ʃʊd`,
+      to: `tu`, of: `əv`, in: `ɪn`, on: `ɑn`, at: `æt`, for: `fɔɹ`, with: `wɪð`, from: `fɹəm`, by: `baɪ`,
+      and: `ænd`, but: `bət`, or: `ɔɹ`, because: `bɪˈkɔz`, if: `ɪf`, while: `waɪl`, before: `bɪˈfɔɹ`, after: `ˈæftɚ`,
+      first: `fɝst`, then: `ðɛn`, soon: `sun`, meanwhile: `ˈminˌwaɪl`, however: `haʊˈɛvɚ`, finally: `ˈfaɪnəli`,
+      also: `ˈɔlsoʊ`, still: `stɪl`, already: `ɔlˈɹɛdi`, always: `ˈɔlweɪz`, never: `ˈnɛvɚ`, every: `ˈɛvɹi`,
+      someone: `ˈsəmˌwən`, awesome: `ˈɔsəm`, dust: `dəst`, strut: `stɹət`, purple: `ˈpɝpəl`, nurse: `nɝs`, brother: `ˈbɹəðɚ`,
+      sunday: `ˈsəndeɪ`, monday: `ˈməndeɪ`, morning: `ˈmɔɹnɪŋ`, afternoon: `ˌæftɚˈnun`, evening: `ˈivnɪŋ`, night: `naɪt`, today: `təˈdeɪ`, tomorrow: `təˈmɑɹoʊ`, yesterday: `ˈjɛstɚdeɪ`,
+      family: `ˈfæməli`, grandma: `ˈɡɹænmɑ`, mother: `ˈməðɚ`, mom: `mɑm`, father: `ˈfɑðɚ`, baby: `ˈbeɪbi`, child: `tʃaɪld`, children: `ˈtʃɪldɹən`, kids: `kɪdz`,
+      gather: `ˈɡæðɚ`, gathers: `ˈɡæðɚz`, gathered: `ˈɡæðɚd`, gathering: `ˈɡæðɚɪŋ`,
+      dinner: `ˈdɪnɚ`, breakfast: `ˈbɹɛkfəst`, lunch: `ləntʃ`, kitchen: `ˈkɪtʃən`, table: `ˈteɪbəl`,
+      arrive: `əˈɹaɪv`, arrives: `əˈɹaɪvz`, arrived: `əˈɹaɪvd`, arriving: `əˈɹaɪvɪŋ`,
+      fresh: `fɹɛʃ`, bread: `bɹɛd`, warm: `wɔɹm`, smile: `smaɪl`, smiles: `smaɪlz`, house: `haʊs`, home: `hoʊm`,
+      tell: `tɛl`, tells: `tɛlz`, told: `toʊld`, telling: `ˈtɛlɪŋ`, same: `seɪm`, joke: `dʒoʊk`, laugh: `læf`, laughs: `læfs`, laughed: `læft`, laughing: `ˈlæfɪŋ`,
+      tomato: `təˈmeɪtoʊ`, turn: `tɝn`, turns: `tɝnz`, turned: `tɝnd`, turning: `ˈtɝnɪŋ`, red: `ɹɛd`,
+      salad: `ˈsæləd`, dressing: `ˈdɹɛsɪŋ`, share: `ʃɛɹ`, shares: `ʃɛɹz`, shared: `ʃɛɹd`, sharing: `ˈʃɛɹɪŋ`,
+      story: `ˈstɔɹi`, stories: `ˈstɔɹiz`, neighbor: `ˈneɪbɚ`, neighbors: `ˈneɪbɚz`, street: `stɹit`,
+      walk: `wɔk`, walks: `wɔks`, walked: `wɔkt`, walking: `ˈwɔkɪŋ`, dog: `dɔɡ`, park: `pɑɹk`,
+      rain: `ɹeɪn`, rains: `ɹeɪnz`, rained: `ɹeɪnd`, raining: `ˈɹeɪnɪŋ`, umbrella: `əmˈbɹɛlə`,
+      find: `faɪnd`, finds: `faɪndz`, found: `faʊnd`, finding: `ˈfaɪndɪŋ`, key: `ki`, keys: `kiz`, pocket: `ˈpɑkət`,
+      old: `oʊld`, letter: `ˈlɛtɚ`, box: `bɑks`, attic: `ˈætɪk`, secret: `ˈsikɹət`, map: `mæp`,
+      open: `ˈoʊpən`, opens: `ˈoʊpənz`, opened: `ˈoʊpənd`, opening: `ˈoʊpənɪŋ`,
+      read: `ɹid`, reads: `ɹidz`, reading: `ˈɹidɪŋ`, message: `ˈmɛsədʒ`,
+      discover: `dɪˈskəvɚ`, discovers: `dɪˈskəvɚz`, discovered: `dɪˈskəvɚd`, discovering: `dɪˈskəvɚɪŋ`,
+      scientist: `ˈsaɪəntəst`, scientists: `ˈsaɪəntəsts`, team: `tim`, ocean: `ˈoʊʃən`, light: `laɪt`,
+      test: `tɛst`, tests: `tɛsts`, tested: `ˈtɛstəd`, testing: `ˈtɛstɪŋ`,
+      sample: `ˈsæmpəl`, samples: `ˈsæmpəlz`, water: `ˈwɔtɚ`, lab: `læb`, results: `ɹɪˈzəlts`,
+      publish: `ˈpəblɪʃ`, publishes: `ˈpəblɪʃəz`, published: `ˈpəblɪʃt`, publishing: `ˈpəblɪʃɪŋ`,
+      study: `ˈstədi`, studies: `ˈstədiz`, studied: `ˈstədid`, studying: `ˈstədiɪŋ`,
+      english: `ˈɪŋɡlɪʃ`, words: `wɝdz`, word: `wɝd`, voice: `vɔɪs`, voices: `ˈvɔɪsəz`,
+      practice: `ˈpɹæktəs`, practices: `ˈpɹæktəsəz`, practiced: `ˈpɹæktəst`, practicing: `ˈpɹæktəsɪŋ`,
+      record: `ɹɪˈkɔɹd`, records: `ɹɪˈkɔɹdz`, recorded: `ɹɪˈkɔɹdəd`, recording: `ɹɪˈkɔɹdɪŋ`,
+      improve: `ɪmˈpɹuv`, improves: `ɪmˈpɹuvz`, improved: `ɪmˈpɹuvd`, improving: `ɪmˈpɹuvɪŋ`,
+      cook: `kʊk`, cooks: `kʊks`, cooked: `kʊkt`, cooking: `ˈkʊkɪŋ`,
+      eat: `it`, eats: `its`, ate: `eɪt`, eaten: `ˈitən`, eating: `ˈitɪŋ`,
+      vegetables: `ˈvɛdʒtəbəlz`, soup: `sup`, meal: `mil`, healthy: `ˈhɛlθi`,
+      drink: `dɹɪŋk`, drinks: `dɹɪŋks`, drank: `dɹæŋk`, drunk: `dɹəŋk`, drinking: `ˈdɹɪŋkɪŋ`,
+      run: `ɹən`, runs: `ɹənz`, ran: `ɹæn`, running: `ˈɹənɪŋ`,
+      stretch: `stɹɛtʃ`, stretches: `stɹɛtʃəz`, stretched: `stɹɛtʃt`, stretching: `ˈstɹɛtʃɪŋ`,
+      breathe: `bɹið`, breathes: `bɹiðz`, breathed: `bɹiðd`, breathing: `ˈbɹiðɪŋ`,
+      feel: `fil`, feels: `filz`, felt: `fɛlt`, feeling: `ˈfilɪŋ`,
+      sleep: `slip`, sleeps: `slips`, slept: `slɛpt`, sleeping: `ˈslipɪŋ`,
+      wake: `weɪk`, wakes: `weɪks`, woke: `woʊk`, woken: `ˈwoʊkən`, waking: `ˈweɪkɪŋ`,
+      city: `ˈsɪti`, train: `tɹeɪn`, station: `ˈsteɪʃən`, library: `ˈlaɪbɹɛɹi`, museum: `mjuˈziəm`,
+      going: `ˈɡoʊɪŋ`, go: `ɡoʊ`, goes: `ɡoʊz`, went: `wɛnt`, gone: `ɡɔn`,
+      come: `kəm`, comes: `kəmz`, came: `keɪm`, coming: `ˈkəmɪŋ`,
+      see: `si`, sees: `siz`, saw: `sɔ`, seen: `sin`, seeing: `ˈsiɪŋ`,
+      hear: `hɪɹ`, hears: `hɪɹz`, heard: `hɝd`, hearing: `ˈhɪɹɪŋ`,
+      say: `seɪ`, says: `sɛz`, said: `sɛd`, saying: `ˈseɪɪŋ`,
+      make: `meɪk`, makes: `meɪks`, made: `meɪd`, making: `ˈmeɪkɪŋ`,
+      take: `teɪk`, takes: `teɪks`, took: `tʊk`, taken: `ˈteɪkən`, taking: `ˈteɪkɪŋ`,
+      give: `ɡɪv`, gives: `ɡɪvz`, gave: `ɡeɪv`, given: `ˈɡɪvən`, giving: `ˈɡɪvɪŋ`,
+      work: `wɝk`, works: `wɝks`, worked: `wɝkt`, working: `ˈwɝkɪŋ`,
+      write: `ɹaɪt`, writes: `ɹaɪts`, wrote: `ɹoʊt`, written: `ˈɹɪtən`, writing: `ˈɹaɪtɪŋ`,
+      watch: `wɑtʃ`, watches: `wɑtʃəz`, watched: `wɑtʃt`, watching: `ˈwɑtʃɪŋ`,
+      play: `pleɪ`, plays: `pleɪz`, played: `pleɪd`, playing: `ˈpleɪɪŋ`,
+      close: `kloʊz`, closes: `ˈkloʊzəz`, closed: `kloʊzd`, closing: `ˈkloʊzɪŋ`,
+      cry: `kɹaɪ`, cries: `kɹaɪz`, cried: `kɹaɪd`, crying: `ˈkɹaɪɪŋ`,
+      swim: `swɪm`, swims: `swɪmz`, swam: `swæm`, swum: `swəm`, swimming: `ˈswɪmɪŋ`,
+      dance: `dæns`, dances: `ˈdænsəz`, danced: `dænst`, dancing: `ˈdænsɪŋ`,
+      wait: `weɪt`, waits: `weɪts`, waited: `ˈweɪtəd`, waiting: `ˈweɪtɪŋ`,
+      help: `hɛlp`, helps: `hɛlps`, helped: `hɛlpt`, helping: `ˈhɛlpɪŋ`,
+      finish: `ˈfɪnɪʃ`, finishes: `ˈfɪnɪʃəz`, finished: `ˈfɪnɪʃt`, finishing: `ˈfɪnɪʃɪŋ`,
+      start: `stɑɹt`, starts: `stɑɹts`, started: `ˈstɑɹtəd`, starting: `ˈstɑɹtɪŋ`,
+      learn: `lɝn`, learns: `lɝnz`, learned: `lɝnd`, learning: `ˈlɝnɪŋ`,
+      check: `tʃɛk`, checks: `tʃɛks`, checked: `tʃɛkt`, checking: `ˈtʃɛkɪŋ`,
+      calm: `kɑm`, quiet: `ˈkwaɪət`, happy: `ˈhæpi`, tired: `ˈtaɪɚd`, energy: `ˈɛnɚdʒi`,
+      coffee: `ˈkɔfi`, tea: `ti`, cookies: `ˈkʊkiz`, fruit: `fɹut`, apple: `ˈæpəl`,
+      doctor: `ˈdɑktɚ`, music: `ˈmjuzɪk`, song: `sɔŋ`, book: `bʊk`, notes: `noʊts`,
+      door: `dɔɹ`, window: `ˈwɪndoʊ`, room: `ɹum`, garden: `ˈɡɑɹdən`, sun: `sən`,
+      people: `ˈpipəl`, friend: `fɹɛnd`, friends: `fɹɛndz`, teacher: `ˈtitʃɚ`, students: `ˈstudənts`,
+      time: `taɪm`, day: `deɪ`, week: `wik`, month: `mənθ`, year: `jɪɹ`, minutes: `ˈmɪnəts`,
+      good: `ɡʊd`, better: `ˈbɛtɚ`, best: `bɛst`, new: `nu`, small: `smɔl`, big: `bɪɡ`,
+      more: `mɔɹ`, much: `mətʃ`, very: `ˈvɛɹi`, really: `ˈɹili`, just: `dʒəst`, now: `naʊ`,
+      here: `hɪɹ`, there: `ðɛɹ`, back: `bæk`, out: `aʊt`, up: `əp`, down: `daʊn`, together: `təˈɡɛðɚ`,
+      because: `bɪˈkɔz`, although: `ɔlˈðoʊ`, suddenly: `ˈsədənli`, carefully: `ˈkɛɹfəli`, slowly: `ˈsloʊli`,
+      cat: `kæt`, cafe: `kæˈfeɪ`, bakery: `ˈbeɪkɚi`, painter: `ˈpeɪntɚ`, painting: `ˈpeɪntɪŋ`,
+      bus: `bəs`, bicycle: `ˈbaɪsəkəl`, bridge: `bɹɪdʒ`, river: `ˈɹɪvɚ`, planet: `ˈplænət`,
+      telescope: `ˈtɛləˌskoʊp`, star: `stɑɹ`, stars: `stɑɹz`, sky: `skaɪ`, moon: `mun`,
+      recipe: `ˈɹɛsəpi`, olive: `ˈɑlɪv`, oil: `ɔɪl`, garlic: `ˈɡɑɹlɪk`, bowl: `boʊl`,
+      notebook: `ˈnoʊtˌbʊk`, phone: `foʊn`, camera: `ˈkæmɹə`, photo: `ˈfoʊtoʊ`,
+      surprise: `sɚˈpɹaɪz`, smile: `smaɪl`, memory: `ˈmɛmɚi`, lesson: `ˈlɛsən`,
+      crisp: `kɹɪsp`, golden: `ˈɡoʊldən`, sweet: `swit`, quiet: `ˈkwaɪət`,
+      early: `ˈɝli`, late: `leɪt`, together: `təˈɡɛðɚ`, alone: `əˈloʊn`,
+      bring: `bɹɪŋ`, brings: `bɹɪŋz`, brought: `bɹɔt`, bringing: `ˈbɹɪŋɪŋ`,
+      buy: `baɪ`, buys: `baɪz`, bought: `bɔt`, buying: `ˈbaɪɪŋ`,
+      keep: `kip`, keeps: `kips`, kept: `kɛpt`, keeping: `ˈkipɪŋ`,
+      build: `bɪld`, builds: `bɪldz`, built: `bɪlt`, building: `ˈbɪldɪŋ`,
+      send: `sɛnd`, sends: `sɛndz`, sent: `sɛnt`, sending: `ˈsɛndɪŋ`,
+      carry: `ˈkæɹi`, carries: `ˈkæɹiz`, carried: `ˈkæɹid`, carrying: `ˈkæɹiɪŋ`,
+      laugh: `læf`, ask: `æsk`, asks: `æsks`, asked: `æskt`, asking: `ˈæskɪŋ`,
+      answer: `ˈænsɚ`, answers: `ˈænsɚz`, answered: `ˈænsɚd`, answering: `ˈænsɚɪŋ`,
+      listen: `ˈlɪsən`, listens: `ˈlɪsənz`, listened: `ˈlɪsənd`, listening: `ˈlɪsənɪŋ`,
+      remember: `ɹɪˈmɛmbɚ`, remembers: `ɹɪˈmɛmbɚz`, remembered: `ɹɪˈmɛmbɚd`, remembering: `ɹɪˈmɛmbɚɪŋ`,
+      notice: `ˈnoʊtəs`, notices: `ˈnoʊtəsəz`, noticed: `ˈnoʊtəst`, noticing: `ˈnoʊtəsɪŋ`,
+      protect: `pɹəˈtɛkt`, protects: `pɹəˈtɛkts`, protected: `pɹəˈtɛktəd`, protecting: `pɹəˈtɛktɪŋ`,
+      measure: `ˈmɛʒɚ`, measures: `ˈmɛʒɚz`, measured: `ˈmɛʒɚd`, measuring: `ˈmɛʒɚɪŋ`,
+      explain: `ɪkˈspleɪn`, explains: `ɪkˈspleɪnz`, explained: `ɪkˈspleɪnd`, explaining: `ɪkˈspleɪnɪŋ`,
+      prepare: `pɹɪˈpɛɹ`, prepares: `pɹɪˈpɛɹz`, prepared: `pɹɪˈpɛɹd`, preparing: `pɹɪˈpɛɹɪŋ`,
+      feed: `fid`, feeds: `fidz`, fed: `fɛd`, feeding: `ˈfidɪŋ`,
+      rock: `ɹɑk`, rocks: `ɹɑks`, rocked: `ɹɑkt`, rocking: `ˈɹɑkɪŋ`,
+      sing: `sɪŋ`, sings: `sɪŋz`, sang: `sæŋ`, sung: `səŋ`, singing: `ˈsɪŋɪŋ`,
+      choose: `tʃuz`, chooses: `ˈtʃuzəz`, chose: `tʃoʊz`, chosen: `ˈtʃoʊzən`, choosing: `ˈtʃuzɪŋ`,
+      mix: `mɪks`, mixes: `ˈmɪksəz`, mixed: `mɪkst`, mixing: `ˈmɪksɪŋ`,
+      bake: `beɪk`, bakes: `beɪks`, baked: `beɪkt`, baking: `ˈbeɪkɪŋ`,
+      plan: `plæn`, plans: `plænz`, planned: `plænd`, planning: `ˈplænɪŋ`,
+      rest: `ɹɛst`, rests: `ɹɛsts`, rested: `ˈɹɛstəd`, resting: `ˈɹɛstɪŋ`,
+      celebrate: `ˈsɛləbɹeɪt`, celebrates: `ˈsɛləbɹeɪts`, celebrated: `ˈsɛləbɹeɪtəd`, celebrating: `ˈsɛləbɹeɪtɪŋ`,
+      paint: `peɪnt`, paints: `peɪnts`, painted: `ˈpeɪntəd`, painting: `ˈpeɪntɪŋ`,
+      clear: `klɪɹ`, clears: `klɪɹz`, cleared: `klɪɹd`, clearing: `ˈklɪɹɪŋ`,
+      pack: `pæk`, packs: `pæks`, packed: `pækt`, packing: `ˈpækɪŋ`,
+      oclock: `əˈklɑk`, "o'clock": `əˈklɑk`,
+      wood: `wʊd`, wooden: `ˈwʊdən`, rusty: `ˈɹəsti`, lock: `lɑk`, uncle: `ˈəŋkəl`,
+      handwritten: `ˈhændˌɹɪtən`, pencil: `ˈpɛnsəl`, clues: `kluz`, past: `pæst`, stone: `stoʊn`, wall: `wɔl`,
+      twenty: `ˈtwɛnti`, baker: `ˈbeɪkɚ`, loaves: `loʊvz`, sunrise: `ˈsənˌɹaɪz`, violinist: `ˌvaɪəˈlɪnəst`,
+      outside: `ˌaʊtˈsaɪd`, glass: `ɡlæs`, musician: `mjuˈzɪʃən`, gentle: `ˈdʒɛntəl`, melody: `ˈmɛlədi`, friday: `ˈfɹaɪdeɪ`,
+      marine: `məˈɹin`, biologists: `baɪˈɑlədʒəsts`, glowing: `ˈɡloʊɪŋ`, fish: `fɪʃ`, deep: `dip`, cold: `koʊld`,
+      research: `ˈɹisɝtʃ`, blue: `blu`, signals: `ˈsɪɡnəlz`, ship: `ʃɪp`, creatures: `ˈkɹitʃɚz`, group: `ɡɹup`,
+      rhythmic: `ˈɹɪðmɪk`, flashes: `ˈflæʃəz`, eventually: `ɪˈvɛntʃuəli`, lead: `lid`, journal: `ˈdʒɝnəl`,
+      astronomers: `əˈstɹɑnəmɚz`, sensors: `ˈsɛnsɚz`, tiny: `ˈtaɪni`, shadows: `ˈʃædoʊz`, crossing: `ˈkɹɔsɪŋ`,
+      bright: `bɹaɪt`, engineers: `ˌɛndʒəˈnɪɹz`, orbit: `ˈɔɹbət`, speed: `spid`, across: `əˈkɹɔs`, three: `θɹi`,
+      months: `mənθs`, rocky: `ˈɹɑki`, clouds: `klaʊdz`, university: `ˌjunəˈvɝsəti`, finding: `ˈfaɪndɪŋ`, young: `jəŋ`,
+      council: `ˈkaʊnsəl`, solar: `ˈsoʊlɚ`, line: `laɪn`, season: `ˈsizən`, local: `ˈloʊkəl`, workers: `ˈwɝkɚz`,
+      shaded: `ˈʃeɪdəd`, stations: `ˈsteɪʃənz`, along: `əˈlɔŋ`, technicians: `tɛkˈnɪʃənz`, battery: `ˈbætɚi`,
+      panel: `ˈpænəl`, launch: `lɔntʃ`, downtown: `ˌdaʊnˈtaʊn`, mayor: `ˈmeɪɚ`, cleaner: `ˈklinɚ`, air: `ɛɹ`,
+      valley: `ˈvæli`, volunteers: `ˌvɑlənˈtɪɹz`, free: `fɹi`, weekend: `ˈwikˌɛnd`, bookstores: `ˈbʊkˌstɔɹz`,
+      hundreds: `ˈhəndɹədz`, bilingual: `baɪˈlɪŋɡwəl`, retired: `ɹɪˈtaɪɚd`, adventure: `ədˈvɛntʃɚ`, chapters: `ˈtʃæptɚz`,
+      aloud: `əˈlaʊd`, visitors: `ˈvɪzətɚz`, short: `ʃɔɹt`, paper: `ˈpeɪpɚ`, cards: `kɑɹdz`, overall: `ˌoʊvɚˈɔl`,
+      neighborhood: `ˈneɪbɚˌhʊd`, habit: `ˈhæbət`, curious: `ˈkjʊɹiəs`, orange: `ˈɔɹəndʒ`, corner: `ˈkɔɹnɚ`,
+      shop: `ʃɑp`, barista: `bəˈɹistə`, tied: `taɪd`, collar: `ˈkɑlɚ`, two: `tu`, regular: `ˈɹɛɡjəlɚ`,
+      guests: `ɡɛsts`, alley: `ˈæli`, pet: `pɛt`, hidden: `ˈhɪdən`, gate: `ɡeɪt`, behind: `bɪˈhaɪnd`,
+      everyone: `ˈɛvɹiˌwən`, rumor: `ˈɹumɚ`, murals: `ˈmjʊɹəlz`, grey: `ɡɹeɪ`, stops: `stɑps`,
+      reporters: `ɹɪˈpɔɹtɚz`, dawn: `dɔn`, mystery: `ˈmɪstɚi`, artist: `ˈɑɹtəst`, bird: `bɝd`, boots: `buts`, wink: `wɪŋk`,
+      forest: `ˈfɔɹəst`, trees: `tɹiz`, nutrients: `ˈnutɹiənts`, through: `θɹu`, underground: `ˌəndɚˈɡɹaʊnd`,
+      roots: `ɹuts`, tall: `tɔl`, pines: `paɪnz`, sugar: `ˈʃʊɡɚ`, saplings: `ˈsæplɪŋz`, fungi: `ˈfəŋɡaɪ`,
+      networks: `ˈnɛtˌwɝks`, between: `bɪˈtwin`, distant: `ˈdɪstənt`, trunks: `tɹəŋks`, botanists: `ˈbɑtənəsts`,
+      chemical: `ˈkɛmɪkəl`, pulses: `ˈpəlsəz`, soil: `sɔɪl`, groves: `ɡɹoʊvz`, younger: `ˈjəŋɡɚ`, plants: `plænts`,
+      during: `ˈdʊɹɪŋ`, dry: `dɹaɪ`, summers: `ˈsəmɚz`, human: `ˈhjumən`, brain: `bɹeɪn`, memories: `ˈmɛmɚiz`,
+      neurons: `ˈnʊɹɑnz`, patterns: `ˈpætɚnz`, cerebral: `səˈɹibɹəl`, fluid: `ˈfluəd`, metabolic: `ˌmɛtəˈbɑlɪk`,
+      waste: `weɪst`, active: `ˈæktɪv`, cells: `sɛlz`, complex: `kəmˈplɛks`, faster: `ˈfæstɚ`, focus: `ˈfoʊkəs`,
+      emotional: `ɪˈmoʊʃənəl`, balance: `ˈbæləns`, ten: `tɛn`, tricky: `ˈtɹɪki`, vowel: `ˈvaʊəl`, ipa: `ˌaɪpiˈeɪ`,
+      chart: `tʃɑɹt`, within: `wɪˈðɪn`, weeks: `wiks`, rhythm: `ˈɹɪðəm`, naturally: `ˈnætʃɚəli`, without: `wɪˈðaʊt`,
+      stress: `stɹɛs`, sofia: `soʊˈfiə`, instead: `ɪnˈstɛd`, memorizing: `ˈmɛməˌɹaɪzɪŋ`, lists: `lɪsts`,
+      connected: `kəˈnɛktəd`, paragraphs: `ˈpɛɹəˌɡɹæfs`, verbs: `vɝbz`, shift: `ʃɪft`, tenses: `ˈtɛnsəz`,
+      whenever: `wɛnˈɛvɚ`, doubts: `daʊts`, tutor: `ˈtutɚ`, simple: `ˈsɪmpəl`, example: `ɪɡˈzæmpəl`,
+      confident: `ˈkɑnfədənt`, real: `ɹil`, meetings: `ˈmitɪŋz`, lullaby: `ˈlələˌbaɪ`, bath: `bæθ`,
+      illustrated: `ˈɪləstɹeɪtəd`, steady: `ˈstɛdi`, partner: `ˈpɑɹtnɚ`, softly: `ˈsɔftli`, doorway: `ˈdɔɹˌweɪ`,
+      little: `ˈlɪtəl`, peacefully: `ˈpisfəli`, sister: `ˈsɪstɚ`, stroller: `ˈstɹoʊlɚ`, bottles: `ˈbɑtəlz`,
+      path: `pæθ`, other: `ˈəðɚ`, parents: `ˈpɛɹənts`, near: `nɪɹ`, benches: `ˈbɛntʃəz`, honest: `ˈɑnəst`,
+      tips: `tɪps`, routines: `ɹuˈtinz`, noon: `nun`, supported: `səˈpɔɹtəd`, less: `lɛs`, daniel: `ˈdænjəl`,
+      roasted: `ˈɹoʊstəd`, herbs: `ɝbz`, oven: `ˈəvən`, creamy: `ˈkɹimi`, low: `loʊ`, heat: `hit`, crusty: `ˈkɹəsti`,
+      nadia: `ˈnɑdiə`, balanced: `ˈbælənst`, nourishing: `ˈnɝɪʃɪŋ`, oats: `oʊts`, berries: `ˈbɛɹiz`, seeds: `sidz`,
+      beside: `bɪˈsaɪd`, plate: `pleɪt`, extra: `ˈɛkstɹə`, carlos: `ˈkɑɹloʊs`, shoulders: `ˈʃoʊldɚz`,
+      counts: `kaʊnts`, track: `tɹæk`, bodies: `ˈbɑdiz`, awake: `əˈweɪk`, desk: `dɛsk`, six: `sɪks`,
+      briskly: `ˈbɹɪskli`, checking: `ˈtʃɛkɪŋ`, midway: `ˈmɪdˌweɪ`, tense: `tɛns`, neck: `nɛk`,
+      relaxes: `ɹɪˈlæksəz`, greens: `ɡɹinz`, deeply: `ˈdipli`, eight: `eɪt`, hours: `ˈaʊɚz`,
+      full: `fʊl`, thinking: `ˈθɪŋkɪŋ`, trying: `ˈtɹaɪɪŋ`, drama: `ˈdɹɑmə`, about: `əˈbaʊt`,
+      for: `fɔɹ`, into: `ˈɪntu`, under: `ˈəndɚ`, over: `ˈoʊvɚ`, until: `ənˈtɪl`, own: `oʊn`, dark: `dɑɹk`,
+      wide: `waɪd`, dry: `dɹaɪ`, hot: `hɑt`, cool: `kul`, funny: `ˈfəni`, around: `əˈɹaʊnd`,
+      second: `ˈsɛkənd`, yet: `jɛt`, still: `stɪl`, four: `fɔɹ`, light: `laɪt`, ready: `ˈɹɛdi`
+    };
+
+    // Fallback General American G2P Phonemizer (strictly /ə/, /ɹ/, /ɝ/, never /ʌ/)
+    function g2pGeneralAmerican(rawWord) {
+      let w = rawWord.toLowerCase().replace(/[^a-z']/g, '');
+      if (!w) return '';
+      if (IPA_DICT[w]) return IPA_DICT[w];
+      // Check simple plural/past/ing suffix stripping against dict
+      if (w.endsWith('s') && IPA_DICT[w.slice(0, -1)]) return IPA_DICT[w.slice(0, -1)] + 'z';
+      if (w.endsWith('ing') && IPA_DICT[w.slice(0, -3)]) return IPA_DICT[w.slice(0, -3)] + 'ɪŋ';
+      if (w.endsWith('ed') && IPA_DICT[w.slice(0, -2)]) return IPA_DICT[w.slice(0, -2)] + 'd';
+      if (w.endsWith('ly') && IPA_DICT[w.slice(0, -2)]) return IPA_DICT[w.slice(0, -2)] + 'li';
+
+      let s = w;
+      const rules = [
+        [/tion$/g, 'ʃən'], [/sion$/g, 'ʒən'], [/ough/g, 'oʊ'], [/igh/g, 'aɪ'],
+        [/eigh/g, 'eɪ'], [/ph/g, 'f'], [/sh/g, 'ʃ'], [/ch/g, 'tʃ'],
+        [/th/g, 'θ'], [/ng/g, 'ŋ'], [/qu/g, 'kw'], [/wh/g, 'w'],
+        [/ck/g, 'k'], [/kn/g, 'n'], [/wr/g, 'ɹ'],
+        [/ee/g, 'i'], [/ea/g, 'i'], [/oo/g, 'u'], [/ai/g, 'eɪ'],
+        [/ay/g, 'eɪ'], [/oa/g, 'oʊ'], [/ow/g, 'aʊ'], [/ou/g, 'aʊ'],
+        [/au/g, 'ɔ'], [/aw/g, 'ɔ'], [/oi/g, 'ɔɪ'], [/oy/g, 'ɔɪ'],
+        [/er$/g, 'ɚ'], [/or$/g, 'ɚ'], [/ar$/g, 'ɚ'],
+        [/er/g, 'ɝ'], [/ir/g, 'ɝ'], [/ur/g, 'ɝ'],
+        [/ar/g, 'ɑɹ'], [/or/g, 'ɔɹ'],
+        [/c(?=[eiy])/g, 's'], [/c/g, 'k'], [/g(?=[eiy])/g, 'dʒ'], [/j/g, 'dʒ'],
+        [/x/g, 'ks'], [/y$/g, 'i'], [/y/g, 'j'], [/r/g, 'ɹ'],
+        [/e$/g, ''], [/a/g, 'æ'], [/e/g, 'ɛ'], [/i/g, 'ɪ'], [/o/g, 'ɑ'], [/u/g, 'ə']
+      ];
+      for (const [rx, rep] of rules) {
+        s = s.replace(rx, rep);
+      }
+      return s || w;
+    }
+
+    function getWordIpaInfo(rawWord) {
+      const clean = rawWord.toLowerCase().replace(/[^a-z']/g, '');
+      const inDict = Boolean(IPA_DICT[clean]);
+      const ipa = clean ? (IPA_DICT[clean] || g2pGeneralAmerican(clean)) : '';
+      return { ipa, verified: inDict };
+    }
+
+    function splitPhonemes(ipaStr) {
+      const clean = ipaStr.replace(/[\/ˈˌ]/g, '');
+      const tokens = [];
+      const multi = ['tʃ', 'dʒ', 'eɪ', 'aɪ', 'ɔɪ', 'aʊ', 'oʊ'];
+      let i = 0;
+      while (i < clean.length) {
+        const pair = clean.slice(i, i + 2);
+        if (multi.includes(pair)) {
+          tokens.push(pair);
+          i += 2;
+        } else {
+          tokens.push(clean[i]);
+          i += 1;
+        }
+      }
+      return tokens;
+    }
+
+    // =========================================================================
+    // 3. BRITISH COUNCIL 16 VERB TENSES (Grounded in British Council Guide)
+    // =========================================================================
+    const TENSES = [
+      {
+        id: `past_simple`, group: `Pasado`, name: `Pasado simple`,
+        use: `Acciones o estados que comenzaron y finalizaron en un momento determinado del pasado.`,
+        formulas: {
+          aff: `Sujeto + verbo en pasado + complemento`,
+          neg: `Sujeto + auxiliar did + not + verbo en infinitivo + complemento`,
+          int: `Auxiliar did + Sujeto + verbo en infinitivo + complemento`
+        },
+        bcExample: { aff: `You closed the door.`, neg: `You did not close the door.`, int: `Did you close the door?` }
+      },
+      {
+        id: `past_cont`, group: `Pasado`, name: `Pasado continuo`,
+        use: `Acciones que se desarrollaban en progreso durante un momento del pasado.`,
+        formulas: {
+          aff: `Sujeto + to be en pasado (was/were) + verbo en gerundio (-ing) + complemento`,
+          neg: `Sujeto + to be en pasado + not + verbo en gerundio + complemento`,
+          int: `To be en pasado + Sujeto + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `You were playing football.`, neg: `You were not playing football.`, int: `Were you playing football?` }
+      },
+      {
+        id: `past_perf`, group: `Pasado`, name: `Pasado perfecto simple`,
+        use: `Secuencias de eventos en el pasado para indicar qué acción ocurrió primero.`,
+        formulas: {
+          aff: `Sujeto + auxiliar had + verbo en participio + complemento`,
+          neg: `Sujeto + auxiliar had + not + verbo en participio + complemento`,
+          int: `Auxiliar had + Sujeto + verbo en participio + complemento`
+        },
+        bcExample: { aff: `They had done their homework before they went out.`, neg: `They had not done their homework before they went out.`, int: `Had they done their homework before they went out?` }
+      },
+      {
+        id: `past_perf_cont`, group: `Pasado`, name: `Pasado perfecto continuo`,
+        use: `Acción continua en el pasado que venía ocurriendo antes de otra acción pasada.`,
+        formulas: {
+          aff: `Sujeto + had + been + verbo en gerundio (-ing) + complemento`,
+          neg: `Sujeto + had + not + been + verbo en gerundio + complemento`,
+          int: `Auxiliar had + Sujeto + been + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `You had been playing video games when I asked you to help me.`, neg: `You had not been playing video games when I asked you to help me.`, int: `Had you been playing video games when I asked you to help me?` }
+      },
+      {
+        id: `cond_perf`, group: `Pasado`, name: `Condicional perfecto`,
+        use: `Acciones que pudieron haber ocurrido en el pasado, pero no sucedieron por alguna razón.`,
+        formulas: {
+          aff: `Sujeto + would + have + verbo en participio + complemento`,
+          neg: `Sujeto + would + not + have + verbo en participio + complemento`,
+          int: `Auxiliar would + Sujeto + have + verbo en participio + complemento`
+        },
+        bcExample: { aff: `I would have gone to the doctor if I was feeling sick.`, neg: `I would not have gone to the doctor if I felt well.`, int: `Would I have gone to the doctor if I was feeling well?` }
+      },
+      {
+        id: `cond_perf_cont`, group: `Pasado`, name: `Condicional perfecto continuo`,
+        use: `Situaciones hipotéticas del pasado que habrían tenido una duración prolongada.`,
+        formulas: {
+          aff: `Sujeto + would + have been + verbo en gerundio + complemento`,
+          neg: `Sujeto + would + not + have been + verbo en gerundio + complemento`,
+          int: `Auxiliar would + Sujeto + have been + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `Her high school love would have been waiting for her all his life.`, neg: `Her high school love would not have been waiting for her all his life.`, int: `Would her high school love have been waiting for her all his life?` }
+      },
+      {
+        id: `pres_simple`, group: `Presente`, name: `Presente simple`,
+        use: `Hábitos, rutinas diarias y hechos que ocurren con frecuencia o periodicidad.`,
+        formulas: {
+          aff: `Sujeto + verbo (en 3ª persona +s) + complemento`,
+          neg: `Sujeto + auxiliar do/does + not + verbo en infinitivo + complemento`,
+          int: `Auxiliar do/does + Sujeto + verbo en infinitivo + complemento`
+        },
+        bcExample: { aff: `I write poems.`, neg: `I do not write poems.`, int: `Do I write poems?` }
+      },
+      {
+        id: `pres_cont`, group: `Presente`, name: `Presente continuo`,
+        use: `Acciones o estados en desarrollo justo en el momento en que se habla.`,
+        formulas: {
+          aff: `Sujeto + to be en presente (am/is/are) + verbo en gerundio + complemento`,
+          neg: `Sujeto + to be en presente + not + verbo en gerundio + complemento`,
+          int: `To be en presente + Sujeto + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `She is eating cookies.`, neg: `She is not eating cookies.`, int: `Is she eating cookies?` }
+      },
+      {
+        id: `pres_perf`, group: `Presente`, name: `Presente perfecto`,
+        use: `Acciones iniciadas en el pasado que tienen efecto o continuidad en el presente.`,
+        formulas: {
+          aff: `Sujeto + auxiliar have/has + verbo en participio + complemento`,
+          neg: `Sujeto + auxiliar have/has + not + verbo en participio + complemento`,
+          int: `Auxiliar have/has + Sujeto + verbo en participio + complemento`
+        },
+        bcExample: { aff: `He has cried all day.`, neg: `He has not cried all day.`, int: `Has he cried all day?` }
+      },
+      {
+        id: `pres_perf_cont`, group: `Presente`, name: `Presente perfecto continuo`,
+        use: `Acciones que empezaron en el pasado y siguen desarrollándose hasta este momento.`,
+        formulas: {
+          aff: `Sujeto + have/has + been + verbo en gerundio + complemento`,
+          neg: `Sujeto + have/has + not + been + verbo en gerundio + complemento`,
+          int: `Auxiliar have/has + Sujeto + been + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `Your dog has been playing with her all morning.`, neg: `Your dog has not been playing with her all morning.`, int: `Has your dog been playing with her all morning?` }
+      },
+      {
+        id: `cond_simple`, group: `Presente`, name: `Condicional simple`,
+        use: `Situaciones hipotéticas en el presente que ocurrirían bajo cierta condición.`,
+        formulas: {
+          aff: `Sujeto + auxiliar would + verbo en infinitivo + complemento`,
+          neg: `Sujeto + auxiliar would + not + verbo en infinitivo + complemento`,
+          int: `Auxiliar would + Sujeto + verbo en infinitivo + complemento`
+        },
+        bcExample: { aff: `I would have a hamburger if I wasn't vegetarian.`, neg: `I would not have a hamburger if I was vegetarian.`, int: `Would I have a hamburger if I was vegetarian?` }
+      },
+      {
+        id: `fut_simple`, group: `Futuro`, name: `Futuro simple (will)`,
+        use: `Decisiones espontáneas, predicciones o acciones que sucederán en el futuro.`,
+        formulas: {
+          aff: `Sujeto + auxiliar will + verbo en infinitivo + complemento`,
+          neg: `Sujeto + auxiliar will + not + verbo en infinitivo + complemento`,
+          int: `Auxiliar will + Sujeto + verbo en infinitivo + complemento`
+        },
+        bcExample: { aff: `I will sleep all weekend.`, neg: `I will not sleep all weekend.`, int: `Will I sleep all weekend?` }
+      },
+      {
+        id: `fut_going`, group: `Futuro`, name: `Futuro simple (going to)`,
+        use: `Planes e intenciones firmes que seguramente se realizarán en el futuro.`,
+        formulas: {
+          aff: `Sujeto + to be + going to + verbo en infinitivo + complemento`,
+          neg: `Sujeto + to be + not + going to + verbo en infinitivo + complemento`,
+          int: `To be + Sujeto + going to + verbo en infinitivo + complemento`
+        },
+        bcExample: { aff: `She is going to swim at the beach.`, neg: `She is not going to swim at the beach.`, int: `Is she going to swim at the beach?` }
+      },
+      {
+        id: `fut_cont`, group: `Futuro`, name: `Futuro continuo`,
+        use: `Acciones o estados que estarán en pleno progreso durante un momento futuro.`,
+        formulas: {
+          aff: `Sujeto + will be + verbo en gerundio + complemento`,
+          neg: `Sujeto + will + not + be + verbo en gerundio + complemento`,
+          int: `Auxiliar will + Sujeto + be + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `I will be watching my favourite series all day tomorrow.`, neg: `I will not be watching my favourite series all day tomorrow.`, int: `Will I be watching my favourite series all day tomorrow?` }
+      },
+      {
+        id: `fut_perf`, group: `Futuro`, name: `Futuro perfecto`,
+        use: `Acciones o metas que ya estarán completadas antes de un momento futuro.`,
+        formulas: {
+          aff: `Sujeto + will + have + verbo en participio + complemento`,
+          neg: `Sujeto + will + not + have + verbo en participio + complemento`,
+          int: `Auxiliar will + Sujeto + have + verbo en participio + complemento`
+        },
+        bcExample: { aff: `We will have finished university by next year.`, neg: `We will not have finished university by next year.`, int: `Will we have finished university by next year?` }
+      },
+      {
+        id: `fut_perf_cont`, group: `Futuro`, name: `Futuro perfecto continuo`,
+        use: `Acciones que habrán estado ocurriendo de forma continua hasta cierto punto futuro.`,
+        formulas: {
+          aff: `Sujeto + will + have been + verbo en gerundio + complemento`,
+          neg: `Sujeto + will + not + have been + verbo en gerundio + complemento`,
+          int: `Auxiliar will + Sujeto + have been + verbo en gerundio + complemento`
+        },
+        bcExample: { aff: `They will have been dancing until sunrise.`, neg: `They will not have been dancing until sunrise.`, int: `Will they have been dancing until sunrise?` }
+      }
+    ];
+
+    // =========================================================================
+    // 4. COHERENT MULTI-SENTENCE STORIES (10 THEMES, 2 STORIES EACH = 20 ARCS)
+    //    Each beat conjugates cleanly across all 16 British Council tenses x 3 forms
+    //    with genuine narrative sequence, connectors, and natural Spanish translation!
+    // =========================================================================
+    // Helper to build a verb entry cleanly
+    function v(base, third, past, pp, ing, es) {
+      return { base, third, past, pp, ing, es };
+    }
+    // Spanish conjugation profiles per verb: [inf, pres3s, pres3p, pres1s, pret3s, pret3p, pret1s, imp3s, imp3p, imp1s, fut3s, fut3p, fut1s, part, ger]
+    const ES_VERBS = {
+      gather: [`reunirse`, `se reúne`, `se reúnen`, `me reúno`, `se reunió`, `se reunieron`, `me reuní`, `se reunía`, `se reunían`, `me reunía`, `se reunirá`, `se reunirán`, `me reuniré`, `reunido`, `reuniéndose`],
+      arrive: [`llegar`, `llega`, `llegan`, `llego`, `llegó`, `llegaron`, `llegué`, `llegaba`, `llegaban`, `llegaba`, `llegará`, `llegarán`, `llegaré`, `llegado`, `llegando`],
+      tell: [`contar`, `cuenta`, `cuentan`, `cuento`, `contó`, `contaron`, `conté`, `contaba`, `contaban`, `contaba`, `contará`, `contarán`, `contaré`, `contado`, `contando`],
+      laugh: [`reír`, `ríe`, `ríen`, `río`, `rió`, `rieron`, `reí`, `reía`, `reían`, `reía`, `reirá`, `reirán`, `reiré`, `reído`, `riendo`],
+      share: [`compartir`, `comparte`, `comparten`, `comparto`, `compartió`, `compartieron`, `compartí`, `compartía`, `compartían`, `compartía`, `compartirá`, `compartirán`, `compartiré`, `compartido`, `compartiendo`],
+      walk: [`caminar`, `camina`, `caminan`, `camino`, `caminó`, `caminaron`, `caminé`, `caminaba`, `caminaban`, `caminaba`, `caminará`, `caminarán`, `caminaré`, `caminado`, `caminando`],
+      start: [`empezar`, `empieza`, `empiezan`, `empiezo`, `empezó`, `empezaron`, `empecé`, `empezaba`, `empezaban`, `empezaba`, `empezará`, `empezarán`, `empezaré`, `empezado`, `empezando`],
+      find: [`encontrar`, `encuentra`, `encuentran`, `encuentro`, `encontró`, `encontraron`, `encontré`, `encontraba`, `encontraban`, `encontraba`, `encontrará`, `encontrarán`, `encontraré`, `encontrado`, `encontrando`],
+      open: [`abrir`, `abre`, `abren`, `abro`, `abrió`, `abrieron`, `abrí`, `abría`, `abrían`, `abría`, `abrirá`, `abrirán`, `abriré`, `abierto`, `abriendo`],
+      read: [`leer`, `lee`, `leen`, `leo`, `leyó`, `leyeron`, `leí`, `leía`, `leían`, `leía`, `leerá`, `leerán`, `leeré`, `leído`, `leyendo`],
+      follow: [`seguir`, `sigue`, `siguen`, `sigo`, `siguió`, `siguieron`, `seguí`, `seguía`, `seguían`, `seguía`, `seguirá`, `seguirán`, `seguiré`, `seguido`, `siguiendo`],
+      discover: [`descubrir`, `descubre`, `descubren`, `descubro`, `descubrió`, `descubrieron`, `descubrí`, `descubría`, `descubrían`, `descubría`, `descubrirá`, `descubrirán`, `descubriré`, `descubierto`, `descubriendo`],
+      test: [`analizar`, `analiza`, `analizan`, `analizo`, `analizó`, `analizaron`, `analicé`, `analizaba`, `analizaban`, `analizaba`, `analizará`, `analizarán`, `analizaré`, `analizado`, `analizando`],
+      publish: [`publicar`, `publica`, `publican`, `publico`, `publicó`, `publicaron`, `publiqué`, `publicaba`, `publicaban`, `publicaba`, `publicará`, `publicarán`, `publicaré`, `publicado`, `publicando`],
+      study: [`estudiar`, `estudia`, `estudian`, `estudio`, `estudió`, `estudiaron`, `estudié`, `estudiaba`, `estudiaban`, `estudiaba`, `estudiará`, `estudiarán`, `estudiaré`, `estudiado`, `estudiando`],
+      listen: [`escuchar`, `escucha`, `escuchan`, `escucho`, `escuchó`, `escucharon`, `escuché`, `escuchaba`, `escuchaban`, `escuchaba`, `escuchará`, `escucharán`, `escucharé`, `escuchado`, `escuchando`],
+      record: [`grabar`, `graba`, `graban`, `grabo`, `grabó`, `grabaron`, `grabé`, `grababa`, `grababan`, `grababa`, `grabará`, `grabarán`, `grabaré`, `grabado`, `grabando`],
+      improve: [`mejorar`, `mejora`, `mejoran`, `mejoro`, `mejoró`, `mejoraron`, `mejoré`, `mejoraba`, `mejoraban`, `mejoraba`, `mejorará`, `mejorarán`, `mejoraré`, `mejorado`, `mejorando`],
+      cook: [`cocinar`, `cocina`, `cocinan`, `cocino`, `cocinó`, `cocinaron`, `cociné`, `cocinaba`, `cocinaban`, `cocinaba`, `cocinará`, `cocinarán`, `cocinaré`, `cocinado`, `cocinando`],
+      mix: [`mezclar`, `mezcla`, `mezclan`, `mezclo`, `mezcló`, `mezclaron`, `mezclé`, `mezclaba`, `mezclaban`, `mezclaba`, `mezclará`, `mezclarán`, `mezclaré`, `mezclado`, `mezclando`],
+      eat: [`comer`, `come`, `comen`, `como`, `comió`, `comieron`, `comí`, `comía`, `comían`, `comía`, `comerá`, `comerán`, `comeré`, `comido`, `comiendo`],
+      drink: [`beber`, `bebe`, `beben`, `bebo`, `bebió`, `bebieron`, `bebí`, `bebía`, `bebían`, `bebía`, `beberá`, `beberán`, `beberé`, `bebido`, `bebiendo`],
+      run: [`correr`, `corre`, `corren`, `corro`, `corrió`, `corrieron`, `corrí`, `corría`, `corrían`, `corría`, `correrá`, `correrán`, `correré`, `corriendo`, `corriendo`],
+      stretch: [`estirar`, `estira`, `estiran`, `estiro`, `estiró`, `estiraron`, `estiré`, `estiraba`, `estiraban`, `estiraba`, `estirará`, `estirarán`, `estiraré`, `estirado`, `estirando`],
+      breathe: [`respirar`, `respira`, `respiran`, `respiro`, `respiró`, `respiraron`, `respiré`, `respiraba`, `respiraban`, `respiraba`, `respirará`, `respirarán`, `respiraré`, `respirado`, `respirando`],
+      feel: [`sentirse`, `se siente`, `se sienten`, `me siento`, `se sintió`, `se sintieron`, `me sentí`, `se sentía`, `se sentían`, `me sentía`, `se sentirá`, `se sentirán`, `me sentiré`, `sentido`, `sintiéndose`],
+      prepare: [`preparar`, `prepara`, `preparan`, `preparo`, `preparó`, `prepararon`, `preparé`, `preparaba`, `preparaban`, `preparaba`, `preparará`, `prepararán`, `prepararé`, `preparado`, `preparando`],
+      sing: [`cantar`, `canta`, `cantan`, `canto`, `cantó`, `cantaron`, `canté`, `cantaba`, `cantaban`, `cantaba`, `cantará`, `cantarán`, `cantaré`, `cantado`, `cantando`],
+      sleep: [`dormir`, `duerme`, `duermen`, `duermo`, `durmió`, `durmieron`, `dormí`, `dormía`, `dormían`, `dormía`, `dormirá`, `dormirán`, `dormiré`, `dormido`, `durmiendo`],
+      write: [`escribir`, `escribe`, `escriben`, `escribo`, `escribió`, `escribieron`, `escribí`, `escribía`, `escribían`, `escribía`, `escribirá`, `escribirán`, `escribiré`, `escrito`, `escribiendo`],
+      build: [`construir`, `construye`, `construyen`, `construyo`, `construyó`, `construyeron`, `construí`, `construía`, `construían`, `construía`, `construirá`, `construirán`, `construiré`, `construido`, `construyendo`],
+      notice: [`notar`, `nota`, `notan`, `noto`, `notó`, `notaron`, `noté`, `notaba`, `notaban`, `notaba`, `notará`, `notarán`, `notaré`, `notado`, `notando`],
+      watch: [`observar`, `observa`, `observan`, `observo`, `observó`, `observaron`, `observé`, `observaba`, `observaban`, `observaba`, `observará`, `observarán`, `observaré`, `observado`, `observando`],
+      carry: [`llevar`, `lleva`, `llevan`, `llevo`, `llevó`, `llevaron`, `llevé`, `llevaba`, `llevaban`, `llevaba`, `llevará`, `llevarán`, `llevaré`, `llevado`, `llevando`],
+      keep: [`guardar`, `guarda`, `guardan`, `guardo`, `guardó`, `guardaron`, `guardé`, `guardaba`, `guardaban`, `guardaba`, `guardará`, `guardarán`, `guardaré`, `guardado`, `guardando`],
+      answer: [`responder`, `responde`, `responden`, `respondo`, `respondió`, `respondieron`, `respondí`, `respondía`, `respondían`, `respondía`, `responderá`, `responderán`, `responderé`, `respondido`, `respondiendo`],
+      bring: [`traer`, `trae`, `traen`, `traigo`, `trajo`, `trajeron`, `traje`, `traía`, `traían`, `traía`, `traerá`, `traerán`, `traeré`, `traído`, `trayendo`],
+      celebrate: [`celebrar`, `celebra`, `celebran`, `celebro`, `celebró`, `celebraron`, `celebré`, `celebraba`, `celebraban`, `celebraba`, `celebrará`, `celebrarán`, `celebraré`, `celebrado`, `celebrando`],
+      explain: [`explicar`, `explica`, `explican`, `explico`, `explicó`, `explicaron`, `expliqué`, `explicaba`, `explicaban`, `explicaba`, `explicará`, `explicarán`, `explicaré`, `explicado`, `explicando`],
+      bake: [`hornear`, `hornea`, `hornean`, `horneo`, `horneó`, `hornearon`, `horneé`, `horneaba`, `horneaban`, `horneaba`, `horneará`, `hornearán`, `hornearé`, `horneado`, `horneando`],
+      plan: [`planear`, `planea`, `planean`, `planeo`, `planeó`, `planearon`, `planeé`, `planeaba`, `planeaban`, `planeaba`, `planeará`, `planearán`, `planearé`, `planeado`, `planeando`],
+      check: [`revisar`, `revisa`, `revisan`, `reviso`, `revisó`, `revisaron`, `revisé`, `revisaba`, `revisaban`, `revisaba`, `revisará`, `revisarán`, `revisaré`, `revisado`, `revisando`],
+      measure: [`medir`, `mide`, `miden`, `mido`, `midió`, `midieron`, `medí`, `medía`, `medían`, `medía`, `medirá`, `medirán`, `mediré`, `medido`, `midiendo`],
+      protect: [`proteger`, `protege`, `protegen`, `protejo`, `protegió`, `protegieron`, `protegí`, `protegía`, `protegían`, `protegía`, `protegerá`, `protegerán`, `protegeré`, `protegido`, `protegiendo`],
+      paint: [`pintar`, `pinta`, `pintan`, `pinto`, `pintó`, `pintaron`, `pinté`, `pintaba`, `pintaban`, `pintaba`, `pintará`, `pintarán`, `pintaré`, `pintado`, `pintando`],
+      send: [`enviar`, `envía`, `envían`, `envío`, `envió`, `enviaron`, `envié`, `enviaba`, `enviaban`, `enviaba`, `enviará`, `enviarán`, `enviaré`, `enviado`, `enviando`],
+      clear: [`limpiar`, `limpia`, `limpian`, `limpio`, `limpió`, `limpiaron`, `limpié`, `limpiaba`, `limpiaban`, `limpiaba`, `limpiará`, `limpiarán`, `limpiaré`, `limpiado`, `limpiando`],
+      pack: [`empacar`, `empaca`, `empacan`, `empaco`, `empacó`, `empacaron`, `empaqué`, `empacaba`, `empacaban`, `empacaba`, `empacará`, `empacarán`, `empacaré`, `empacado`, `empacando`]
+    };
+
+    const STORIES = {
+      everyday: [
+        {
+          title: `Sunday Bread with <strong>Grandma</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `My family`, p: `3s`, esS: `mi familia`, v: v(`gather`, `gathers`, `gathered`, `gathered`, `gathering`, `gather`), obj: `for dinner every Sunday`, esObj: `para cenar cada domingo` },
+            { conn: `First,`, esConn: `Primero,`, s: `my grandma`, p: `3s`, esS: `mi abuela`, v: v(`arrive`, `arrives`, `arrived`, `arrived`, `arriving`, `arrive`), obj: `early with fresh warm bread`, esObj: `temprano con pan fresco y tibio` },
+            { conn: `Then,`, esConn: `Luego,`, s: `she`, p: `3s`, esS: `ella`, v: v(`tell`, `tells`, `told`, `told`, `telling`, `tell`), obj: `that funny joke about the red tomato`, esObj: `ese chiste gracioso sobre el tomate rojo` },
+            { conn: `Meanwhile,`, esConn: `Mientras tanto,`, s: `the children`, p: `3p`, esS: `los niños`, v: v(`laugh`, `laughs`, `laughed`, `laughed`, `laughing`, `laugh`), obj: `around the kitchen table`, esObj: `alrededor de la mesa de la cocina` },
+            { conn: `In the end,`, esConn: `Al final,`, s: `we`, p: `1p`, esS: `nosotros`, v: v(`share`, `shares`, `shared`, `shared`, `sharing`, `share`), obj: `a peaceful evening together`, esObj: `una noche tranquila juntos` }
+          ]
+        },
+        {
+          title: `Rainy Morning <strong>Walk</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `I`, p: `1s`, esS: `yo`, v: v(`walk`, `walks`, `walked`, `walked`, `walking`, `walk`), obj: `my dog through the quiet park`, esObj: `con mi perro por el parque tranquilo` },
+            { conn: `Suddenly,`, esConn: `De repente,`, s: `dark clouds`, p: `3p`, esS: `las nubes oscuras`, v: v(`bring`, `brings`, `brought`, `brought`, `bringing`, `bring`), obj: `a cold afternoon rain`, esObj: `una lluvia fría de tarde` },
+            { conn: `However,`, esConn: `Sin embargo,`, s: `my neighbor`, p: `3s`, esS: `mi vecino`, v: v(`carry`, `carries`, `carried`, `carried`, `carrying`, `carry`), obj: `a wide green umbrella`, esObj: `un paraguas verde grande` },
+            { conn: `Because of that,`, esConn: `Por eso,`, s: `we`, p: `1p`, esS: `nosotros`, v: v(`keep`, `keeps`, `kept`, `kept`, `keeping`, `keep`), obj: `our shoes dry under the trees`, esObj: `nuestros zapatos secos bajo los árboles` },
+            { conn: `Afterward,`, esConn: `Después,`, s: `I`, p: `1s`, esS: `yo`, v: v(`drink`, `drinks`, `drank`, `drunk`, `drinking`, `drink`), obj: `hot tea back at home`, esObj: `té caliente de regreso en casa` }
+          ]
+        }
+      ],
+      ministories: [
+        {
+          title: `The Attic <strong>Letter</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Elena`, p: `3s`, esS: `Elena`, v: v(`find`, `finds`, `found`, `found`, `finding`, `find`), obj: `a small wooden box in the attic`, esObj: `una cajita de madera en el ático` },
+            { conn: `Carefully,`, esConn: `Con cuidado,`, s: `she`, p: `3s`, esS: `ella`, v: v(`open`, `opens`, `opened`, `opened`, `opening`, `open`), obj: `the old rusty lock with a key`, esObj: `el candado oxidado con una llave` },
+            { conn: `Inside,`, esConn: `Adentro,`, s: `her uncle`, p: `3s`, esS: `su tío`, v: v(`keep`, `keeps`, `kept`, `kept`, `keeping`, `keep`), obj: `a handwritten map of the garden`, esObj: `un mapa escrito a mano del jardín` },
+            { conn: `Soon after,`, esConn: `Poco después,`, s: `she`, p: `3s`, esS: `ella`, v: v(`follow`, `follows`, `followed`, `followed`, `following`, `follow`), obj: `the pencil clues past the stone wall`, esObj: `las pistas a lápiz tras el muro de piedra` },
+            { conn: `Finally,`, esConn: `Finalmente,`, s: `Elena`, p: `3s`, esS: `Elena`, v: v(`discover`, `discovers`, `discovered`, `discovered`, `discovering`, `discover`), obj: `twenty family photos under the tree`, esObj: `veinte fotos familiares bajo el árbol` }
+          ]
+        },
+        {
+          title: `The Midnight <strong>Bakery</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `The old baker`, p: `3s`, esS: `el viejo panadero`, v: v(`bake`, `bakes`, `baked`, `baked`, `baking`, `bake`), obj: `golden loaves before sunrise`, esObj: `hogazas doradas antes del amanecer` },
+            { conn: `Every morning,`, esConn: `Cada mañana,`, s: `a tired violinist`, p: `3s`, esS: `un violinista cansado`, v: v(`arrive`, `arrives`, `arrived`, `arrived`, `arriving`, `arrive`), obj: `outside the warm glass window`, esObj: `afuera de la ventana tibia de cristal` },
+            { conn: `Quietly,`, esConn: `En silencio,`, s: `the baker`, p: `3s`, esS: `el panadero`, v: v(`share`, `shares`, `shared`, `shared`, `sharing`, `share`), obj: `sweet bread and hot coffee`, esObj: `pan dulce y café caliente` },
+            { conn: `In return,`, esConn: `A cambio,`, s: `the musician`, p: `3s`, esS: `el músico`, v: v(`play`, `plays`, `played`, `played`, `playing`, `play`), obj: `a gentle melody for the street`, esObj: `una melodía suave para la calle` },
+            { conn: `Soon,`, esConn: `Pronto,`, s: `the neighbors`, p: `3p`, esS: `los vecinos`, v: v(`celebrate`, `celebrates`, `celebrated`, `celebrated`, `celebrating`, `celebrate`), obj: `music and bread every Friday`, esObj: `la música y el pan cada viernes` }
+          ]
+        }
+      ],
+      discoveries: [
+        {
+          title: `Deep Ocean <strong>Light</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Marine biologists`, p: `3p`, esS: `los biólogos marinos`, v: v(`discover`, `discovers`, `discovered`, `discovered`, `discovering`, `discover`), obj: `glowing fish in deep cold water`, esObj: `peces luminosos en aguas profundas y frías` },
+            { conn: `First,`, esConn: `Primero,`, s: `the research team`, p: `3s`, esS: `el equipo científico`, v: v(`record`, `records`, `recorded`, `recorded`, `recording`, `record`), obj: `blue signals with a quiet camera`, esObj: `señales azules con una cámara silenciosa` },
+            { conn: `Next,`, esConn: `Después,`, s: `they`, p: `3p`, esS: `ellos`, v: v(`test`, `tests`, `tested`, `tested`, `testing`, `test`), obj: `water samples in the ship lab`, esObj: `muestras de agua en el laboratorio del barco` },
+            { conn: `Interestingly,`, esConn: `Curiosamente,`, s: `the creatures`, p: `3p`, esS: `las criaturas`, v: v(`protect`, `protects`, `protected`, `protected`, `protecting`, `protect`), obj: `their group with rhythmic flashes`, esObj: `a su grupo con destellos rítmicos` },
+            { conn: `Eventually,`, esConn: `Con el tiempo,`, s: `the lead scientist`, p: `3s`, esS: `la científica líder`, v: v(`publish`, `publishes`, `published`, `published`, `publishing`, `publish`), obj: `the clear results in a journal`, esObj: `los resultados claros en una revista` }
+          ]
+        },
+        {
+          title: `Distant <strong>Planet</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Astronomers`, p: `3p`, esS: `los astrónomos`, v: v(`watch`, `watches`, `watched`, `watched`, `watching`, `watch`), obj: `a small star with a new telescope`, esObj: `una estrella pequeña con un nuevo telescopio` },
+            { conn: `Soon,`, esConn: `Pronto,`, s: `their sensors`, p: `3p`, esS: `sus sensores`, v: v(`notice`, `notices`, `noticed`, `noticed`, `noticing`, `notice`), obj: `tiny shadows crossing the bright light`, esObj: `sombras diminutas cruzando la luz brillante` },
+            { conn: `Carefully,`, esConn: `Con precisión,`, s: `the engineers`, p: `3p`, esS: `los ingenieros`, v: v(`measure`, `measures`, `measured`, `measured`, `measuring`, `measure`), obj: `the orbit speed across three months`, esObj: `la velocidad orbital durante tres meses` },
+            { conn: `As a result,`, esConn: `Como resultado,`, s: `they`, p: `3p`, esS: `ellos`, v: v(`find`, `finds`, `found`, `found`, `finding`, `find`), obj: `a rocky planet with cool clouds`, esObj: `un planeta rocoso con nubes frescas` },
+            { conn: `Later,`, esConn: `Más tarde,`, s: `the university`, p: `3s`, esS: `la universidad`, v: v(`explain`, `explains`, `explained`, `explained`, `explaining`, `explain`), obj: `the finding to young students`, esObj: `el hallazgo a estudiantes jóvenes` }
+          ]
+        }
+      ],
+      news: [
+        {
+          title: `Solar <strong>Train</strong> Line`,
+          beats: [
+            { conn: ``, esConn: ``, s: `The city council`, p: `3s`, esS: `el ayuntamiento`, v: v(`plan`, `plans`, `planned`, `planned`, `planning`, `plan`), obj: `a clean solar train line`, esObj: `una línea limpia de tren solar` },
+            { conn: `This season,`, esConn: `Esta temporada,`, s: `local workers`, p: `3p`, esS: `los trabajadores locales`, v: v(`build`, `builds`, `built`, `built`, `building`, `build`), obj: `shaded stations along the river`, esObj: `estaciones con sombra junto al río` },
+            { conn: `Meanwhile,`, esConn: `Mientras tanto,`, s: `technicians`, p: `3p`, esS: `los técnicos`, v: v(`check`, `checks`, `checked`, `checked`, `checking`, `check`), obj: `every battery panel before launch`, esObj: `cada panel de batería antes del estreno` },
+            { conn: `Consequently,`, esConn: `Por consiguiente,`, s: `families`, p: `3p`, esS: `las familias`, v: v(`arrive`, `arrives`, `arrived`, `arrived`, `arriving`, `arrive`), obj: `downtown in twenty calm minutes`, esObj: `al centro en veinte minutos tranquilos` },
+            { conn: `Finally,`, esConn: `Por último,`, s: `the mayor`, p: `3s`, esS: `el alcalde`, v: v(`celebrate`, `celebrates`, `celebrated`, `celebrated`, `celebrating`, `celebrate`), obj: `cleaner air across the valley`, esObj: `un aire más limpio en todo el valle` }
+          ]
+        },
+        {
+          title: `Community <strong>Library</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Volunteers`, p: `3p`, esS: `los voluntarios`, v: v(`open`, `opens`, `opened`, `opened`, `opening`, `open`), obj: `a free weekend reading room`, esObj: `una sala de lectura gratuita de fin de semana` },
+            { conn: `First,`, esConn: `Primero,`, s: `bookstores`, p: `3p`, esS: `las librerías`, v: v(`bring`, `brings`, `brought`, `brought`, `bringing`, `bring`), obj: `hundreds of bilingual stories`, esObj: `cientos de cuentos bilingües` },
+            { conn: `Then,`, esConn: `Luego,`, s: `retired teachers`, p: `3p`, esS: `maestros jubilados`, v: v(`read`, `reads`, `read`, `read`, `reading`, `read`), obj: `adventure chapters aloud to kids`, esObj: `capítulos de aventura en voz alta a niños` },
+            { conn: `Every week,`, esConn: `Cada semana,`, s: `visitors`, p: `3p`, esS: `los visitantes`, v: v(`write`, `writes`, `wrote`, `written`, `writing`, `write`), obj: `short book notes on paper cards`, esObj: `reseñas breves en tarjetas de papel` },
+            { conn: `Overall,`, esConn: `En conjunto,`, s: `the neighborhood`, p: `3s`, esS: `el vecindario`, v: v(`improve`, `improves`, `improved`, `improved`, `improving`, `improve`), obj: `its reading habit together`, esObj: `su hábito de lectura en comunidad` }
+          ]
+        }
+      ],
+      curious: [
+        {
+          title: `The Clever <strong>Cat</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `A curious orange cat`, p: `3s`, esS: `un curioso gato naranja`, v: v(`walk`, `walks`, `walked`, `walked`, `walking`, `walk`), obj: `into the corner coffee shop`, esObj: `hacia la cafetería de la esquina` },
+            { conn: `Wait—`, esConn: `Espera—`, s: `the barista`, p: `3s`, esS: `la barista`, v: v(`notice`, `notices`, `noticed`, `noticed`, `noticing`, `notice`), obj: `a tiny key tied to its collar`, esObj: `una llavecita atada a su collar` },
+            { conn: `Curiously,`, esConn: `Con intriga,`, s: `two regular guests`, p: `3p`, esS: `dos clientes habituales`, v: v(`follow`, `follows`, `followed`, `followed`, `following`, `follow`), obj: `the cat down the sunny alley`, esObj: `al gato por el callejón soleado` },
+            { conn: `To their surprise,`, esConn: `Para su sorpresa,`, s: `the pet`, p: `3s`, esS: `la mascota`, v: v(`open`, `opens`, `opened`, `opened`, `opening`, `open`), obj: `a hidden garden gate behind the bakery`, esObj: `una reja oculta detrás de la panadería` },
+            { conn: `Now,`, esConn: `Ahora,`, s: `everyone`, p: `3s`, esS: `todo el mundo`, v: v(`tell`, `tells`, `told`, `told`, `telling`, `tell`), obj: `that funny neighborhood rumor`, esObj: `ese divertido rumor del barrio` }
+          ]
+        },
+        {
+          title: `The Secret <strong>Painter</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Someone`, p: `3s`, esS: `alguien`, v: v(`paint`, `paints`, `painted`, `painted`, `painting`, `paint`), obj: `bright murals on grey bus stops`, esObj: `murales alegres en paradas grises` },
+            { conn: `Wait a second,`, esConn: `Un segundo,`, s: `local reporters`, p: `3p`, esS: `los reporteros locales`, v: v(`watch`, `watches`, `watched`, `watched`, `watching`, `watch`), obj: `the quiet street at dawn`, esObj: `la calle tranquila al amanecer` },
+            { conn: `Yet,`, esConn: `Sin embargo,`, s: `the mystery artist`, p: `3s`, esS: `el artista misterioso`, v: v(`finish`, `finishes`, `finished`, `finished`, `finishing`, `finish`), obj: `each purple bird in ten minutes`, esObj: `cada pájaro morado en diez minutos` },
+            { conn: `Yesterday,`, esConn: `Ayer,`, s: `a school teacher`, p: `3s`, esS: `una maestra escolar`, v: v(`find`, `finds`, `found`, `found`, `finding`, `find`), obj: `blue paint on her own boots`, esObj: `pintura azul en sus propias botas` },
+            { conn: `Still,`, esConn: `Aún así,`, s: `she`, p: `3s`, esS: `ella`, v: v(`answer`, `answers`, `answered`, `answered`, `answering`, `answer`), obj: `every question with a wink`, esObj: `cada pregunta con un guiño` }
+          ]
+        }
+      ],
+      science: [
+        {
+          title: `How Trees <strong>Talk</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Forest trees`, p: `3p`, esS: `los árboles del bosque`, v: v(`share`, `shares`, `shared`, `shared`, `sharing`, `share`), obj: `nutrients through underground roots`, esObj: `nutrientes por raíces subterráneas` },
+            { conn: `First,`, esConn: `Primero,`, s: `tall mother pines`, p: `3p`, esS: `los pinos madre altos`, v: v(`send`, `sends`, `sent`, `sent`, `sending`, `send`), obj: `sugar signals to shaded saplings`, esObj: `señales de azúcar a brotes en sombra` },
+            { conn: `Meanwhile,`, esConn: `Mientras tanto,`, s: `fungi networks`, p: `3p`, esS: `las redes de hongos`, v: v(`carry`, `carries`, `carried`, `carried`, `carrying`, `carry`), obj: `water between distant trunks`, esObj: `agua entre troncos distantes` },
+            { conn: `In fact,`, esConn: `De hecho,`, s: `botanists`, p: `3p`, esS: `los botánicos`, v: v(`measure`, `measures`, `measured`, `measured`, `measuring`, `measure`), obj: `tiny chemical pulses in the soil`, esObj: `pulsos químicos diminutos en el suelo` },
+            { conn: `Therefore,`, esConn: `Por lo tanto,`, s: `old groves`, p: `3p`, esS: `los bosques antiguos`, v: v(`protect`, `protects`, `protected`, `protected`, `protecting`, `protect`), obj: `younger plants during dry summers`, esObj: `a las plantas jóvenes en veranos secos` }
+          ]
+        },
+        {
+          title: `Memory and <strong>Sleep</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `The human brain`, p: `3s`, esS: `el cerebro humano`, v: v(`keep`, `keeps`, `kept`, `kept`, `keeping`, `keep`), obj: `fresh memories while we rest`, esObj: `recuerdos recientes mientras descansamos` },
+            { conn: `During deep sleep,`, esConn: `Durante el sueño profundo,`, s: `neurons`, p: `3p`, esS: `las neuronas`, v: v(`practice`, `practices`, `practiced`, `practiced`, `practicing`, `practice`), obj: `new patterns from the afternoon`, esObj: `patrones nuevos de la tarde` },
+            { conn: `At the same time,`, esConn: `Al mismo tiempo,`, s: `cerebral fluid`, p: `3s`, esS: `el líquido cerebral`, v: v(`clear`, `clears`, `cleared`, `cleared`, `clearing`, `clear`), obj: `metabolic waste from active cells`, esObj: `desechos metabólicos de células activas` },
+            { conn: `Next morning,`, esConn: `A la mañana siguiente,`, s: `students`, p: `3p`, esS: `los estudiantes`, v: v(`answer`, `answers`, `answered`, `answered`, `answering`, `answer`), obj: `complex questions much faster`, esObj: `preguntas complejas mucho más rápido` },
+            { conn: `Clearly,`, esConn: `Claramente,`, s: `good sleep`, p: `3s`, esS: `el buen descanso`, v: v(`improve`, `improves`, `improved`, `improved`, `improving`, `improve`), obj: `focus and emotional balance`, esObj: `la concentración y el equilibrio emocional` }
+          ]
+        }
+      ],
+      study: [
+        {
+          title: `Ten-Minute <strong>Shadowing</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `I`, p: `1s`, esS: `yo`, v: v(`study`, `studies`, `studied`, `studied`, `studying`, `study`), obj: `American English for ten minutes`, esObj: `inglés americano durante diez minutos` },
+            { conn: `First,`, esConn: `Primero,`, s: `I`, p: `1s`, esS: `yo`, v: v(`listen`, `listens`, `listened`, `listened`, `listening`, `listen`), obj: `to one clear sentence at slow speed`, esObj: `a una frase clara a velocidad lenta` },
+            { conn: `Next,`, esConn: `Después,`, s: `I`, p: `1s`, esS: `yo`, v: v(`record`, `records`, `recorded`, `recorded`, `recording`, `record`), obj: `my own voice with the microphone`, esObj: `mi propia voz con el micrófono` },
+            { conn: `Then,`, esConn: `Luego,`, s: `I`, p: `1s`, esS: `yo`, v: v(`check`, `checks`, `checked`, `checked`, `checking`, `check`), obj: `every tricky vowel on the IPA chart`, esObj: `cada vocal difícil en la tabla IPA` },
+            { conn: `Within weeks,`, esConn: `En pocas semanas,`, s: `my rhythm`, p: `3s`, esS: `mi ritmo`, v: v(`improve`, `improves`, `improved`, `improved`, `improving`, `improve`), obj: `naturally without stress`, esObj: `de forma natural y sin estrés` }
+          ]
+        },
+        {
+          title: `Notes in <strong>Context</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Sofia`, p: `3s`, esS: `Sofía`, v: v(`write`, `writes`, `wrote`, `written`, `writing`, `write`), obj: `short stories in her blue notebook`, esObj: `historias breves en su libreta azul` },
+            { conn: `Instead of memorizing lists,`, esConn: `En vez de memorizar listas,`, s: `she`, p: `3s`, esS: `ella`, v: v(`read`, `reads`, `read`, `read`, `reading`, `read`), obj: `connected paragraphs every morning`, esObj: `párrafos conectados cada mañana` },
+            { conn: `Soon,`, esConn: `Pronto,`, s: `she`, p: `3s`, esS: `ella`, v: v(`notice`, `notices`, `noticed`, `noticed`, `noticing`, `notice`), obj: `how verbs shift across tenses`, esObj: `cómo cambian los verbos entre tiempos` },
+            { conn: `Whenever she doubts,`, esConn: `Cuando tiene dudas,`, s: `her tutor`, p: `3s`, esS: `su tutor`, v: v(`explain`, `explains`, `explained`, `explained`, `explaining`, `explain`), obj: `the sound with a simple example`, esObj: `el sonido con un ejemplo sencillo` },
+            { conn: `Now,`, esConn: `Ahora,`, s: `Sofia`, p: `3s`, esS: `Sofía`, v: v(`feel`, `feels`, `felt`, `felt`, `feeling`, `feel`), obj: `confident during real meetings`, esObj: `segura durante reuniones reales` }
+          ]
+        }
+      ],
+      motherhood: [
+        {
+          title: `Bedtime <strong>Lullaby</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `The young mother`, p: `3s`, esS: `la madre joven`, v: v(`prepare`, `prepares`, `prepared`, `prepared`, `preparing`, `prepare`), obj: `a warm bath after dinner`, esObj: `un baño tibio después de cenar` },
+            { conn: `Slowly,`, esConn: `Despacio,`, s: `she`, p: `3s`, esS: `ella`, v: v(`read`, `reads`, `read`, `read`, `reading`, `read`), obj: `an illustrated story about the moon`, esObj: `un cuento ilustrado sobre la luna` },
+            { conn: `Meanwhile,`, esConn: `Mientras tanto,`, s: `the baby`, p: `3s`, esS: `el bebé`, v: v(`listen`, `listens`, `listened`, `listened`, `listening`, `listen`), obj: `to her calm steady breathing`, esObj: `a su respiración tranquila y constante` },
+            { conn: `Softly,`, esConn: `Suavemente,`, s: `her partner`, p: `3s`, esS: `su pareja`, v: v(`sing`, `sings`, `sang`, `sung`, `singing`, `sing`), obj: `a quiet song by the doorway`, esObj: `una canción suave junto a la puerta` },
+            { conn: `At last,`, esConn: `Por fin,`, s: `the little child`, p: `3s`, esS: `el pequeño`, v: v(`sleep`, `sleeps`, `slept`, `slept`, `sleeping`, `sleep`), obj: `peacefully until morning light`, esObj: `en paz hasta la luz de la mañana` }
+          ]
+        },
+        {
+          title: `Saturday <strong>Stroller</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `My sister`, p: `3s`, esS: `mi hermana`, v: v(`pack`, `packs`, `packed`, `packed`, `packing`, `pack`), obj: `fresh fruit and water bottles`, esObj: `fruta fresca y botellas de agua` },
+            { conn: `First,`, esConn: `Primero,`, s: `she`, p: `3s`, esS: `ella`, v: v(`walk`, `walks`, `walked`, `walked`, `walking`, `walk`), obj: `with the stroller along the sunny path`, esObj: `con la carriola por el sendero soleado` },
+            { conn: `Then,`, esConn: `Luego,`, s: `other parents`, p: `3p`, esS: `otros padres`, v: v(`gather`, `gathers`, `gathered`, `gathered`, `gathering`, `gather`), obj: `near the shaded wooden benches`, esObj: `cerca de las bancas de madera con sombra` },
+            { conn: `Together,`, esConn: `Juntos,`, s: `they`, p: `3p`, esS: `ellos`, v: v(`share`, `shares`, `shared`, `shared`, `sharing`, `share`), obj: `honest tips about sleep routines`, esObj: `consejos honestos sobre rutinas de sueño` },
+            { conn: `By noon,`, esConn: `Al mediodía,`, s: `everyone`, p: `3s`, esS: `todos`, v: v(`feel`, `feels`, `felt`, `felt`, `feeling`, `feel`), obj: `supported and less alone`, esObj: `acompañados y menos solos` }
+          ]
+        }
+      ],
+      food: [
+        {
+          title: `Roasted <strong>Vegetable</strong> Soup`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Daniel`, p: `3s`, esS: `Daniel`, v: v(`prepare`, `prepares`, `prepared`, `prepared`, `preparing`, `prepare`), obj: `fresh tomatoes and sweet garlic`, esObj: `tomates frescos y ajo dulce` },
+            { conn: `First,`, esConn: `Primero,`, s: `he`, p: `3s`, esS: `él`, v: v(`mix`, `mixes`, `mixed`, `mixed`, `mixing`, `mix`), obj: `olive oil with garden herbs`, esObj: `aceite de oliva con hierbas del jardín` },
+            { conn: `Next,`, esConn: `Después,`, s: `the vegetables`, p: `3p`, esS: `las verduras`, v: v(`bake`, `bakes`, `baked`, `baked`, `baking`, `bake`), obj: `in a warm oven for twenty minutes`, esObj: `en un horno tibio durante veinte minutos` },
+            { conn: `Then,`, esConn: `Luego,`, s: `he`, p: `3s`, esS: `él`, v: v(`cook`, `cooks`, `cooked`, `cooked`, `cooking`, `cook`), obj: `the creamy soup on low heat`, esObj: `la sopa cremosa a fuego lento` },
+            { conn: `Finally,`, esConn: `Al final,`, s: `the guests`, p: `3p`, esS: `los invitados`, v: v(`eat`, `eats`, `ate`, `eaten`, `eating`, `eat`), obj: `every warm bowl with crusty bread`, esObj: `cada tazón tibio con pan crujiente` }
+          ]
+        },
+        {
+          title: `Balanced <strong>Breakfast</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Nadia`, p: `3s`, esS: `Nadia`, v: v(`plan`, `plans`, `planned`, `planned`, `planning`, `plan`), obj: `nourishing breakfasts on Sunday`, esObj: `desayunos nutritivos el domingo` },
+            { conn: `Every morning,`, esConn: `Cada mañana,`, s: `she`, p: `3s`, esS: `ella`, v: v(`mix`, `mixes`, `mixed`, `mixed`, `mixing`, `mix`), obj: `warm oats with berries and seeds`, esObj: `avena tibia con moras y semillas` },
+            { conn: `Beside her plate,`, esConn: `Junto a su plato,`, s: `she`, p: `3s`, esS: `ella`, v: v(`drink`, `drinks`, `drank`, `drunk`, `drinking`, `drink`), obj: `green tea without extra sugar`, esObj: `té verde sin azúcar añadida` },
+            { conn: `Because of that habit,`, esConn: `Gracias a ese hábito,`, s: `she`, p: `3s`, esS: `ella`, v: v(`keep`, `keeps`, `kept`, `kept`, `keeping`, `keep`), obj: `steady energy until lunch`, esObj: `energía estable hasta el almuerzo` },
+            { conn: `Now,`, esConn: `Ahora,`, s: `her brother`, p: `3s`, esS: `su hermano`, v: v(`follow`, `follows`, `followed`, `followed`, `following`, `follow`), obj: `the same healthy morning recipe`, esObj: `la misma receta saludable de mañana` }
+          ]
+        }
+      ],
+      wellness: [
+        {
+          title: `Morning <strong>Stretch</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `I`, p: `1s`, esS: `yo`, v: v(`stretch`, `stretches`, `stretched`, `stretched`, `stretching`, `stretch`), obj: `my shoulders beside the sunny window`, esObj: `los hombros junto a la ventana soleada` },
+            { conn: `Next,`, esConn: `Después,`, s: `I`, p: `1s`, esS: `yo`, v: v(`breathe`, `breathes`, `breathed`, `breathed`, `breathing`, `breathe`), obj: `slowly for four calm counts`, esObj: `despacio contando cuatro tiempos` },
+            { conn: `Then,`, esConn: `Luego,`, s: `my friend and I`, p: `1p`, esS: `mi amigo y yo`, v: v(`run`, `runs`, `ran`, `run`, `running`, `run`), obj: `around the quiet green track`, esObj: `alrededor de la pista verde y tranquila` },
+            { conn: `Afterward,`, esConn: `Después,`, s: `we`, p: `1p`, esS: `nosotros`, v: v(`drink`, `drinks`, `drank`, `drunk`, `drinking`, `drink`), obj: `cool water under the shade`, esObj: `agua fresca bajo la sombra` },
+            { conn: `By breakfast,`, esConn: `Para el desayuno,`, s: `our bodies`, p: `3p`, esS: `nuestros cuerpos`, v: v(`feel`, `feels`, `felt`, `felt`, `feeling`, `feel`), obj: `awake, light, and ready`, esObj: `despiertos, ligeros y listos` }
+          ]
+        },
+        {
+          title: `Evening <strong>Reset</strong>`,
+          beats: [
+            { conn: ``, esConn: ``, s: `Carlos`, p: `3s`, esS: `Carlos`, v: v(`finish`, `finishes`, `finished`, `finished`, `finishing`, `finish`), obj: `his desk work at six o'clock`, esObj: `su trabajo de escritorio a las seis` },
+            { conn: `Immediately,`, esConn: `De inmediato,`, s: `he`, p: `3s`, esS: `él`, v: v(`walk`, `walks`, `walked`, `walked`, `walking`, `walk`), obj: `briskly without checking his phone`, esObj: `a paso firme sin revisar el teléfono` },
+            { conn: `Midway,`, esConn: `A mitad de camino,`, s: `he`, p: `3s`, esS: `él`, v: v(`notice`, `notices`, `noticed`, `noticed`, `noticing`, `notice`), obj: `how his tense neck relaxes`, esObj: `cómo se relaja su cuello tenso` },
+            { conn: `Back at home,`, esConn: `De regreso en casa,`, s: `he`, p: `3s`, esS: `él`, v: v(`cook`, `cooks`, `cooked`, `cooked`, `cooking`, `cook`), obj: `a light dinner with fresh greens`, esObj: `una cena ligera con hojas frescas` },
+            { conn: `At night,`, esConn: `Por la noche,`, s: `Carlos`, p: `3s`, esS: `Carlos`, v: v(`sleep`, `sleeps`, `slept`, `slept`, `sleeping`, `sleep`), obj: `deeply for eight full hours`, esObj: `profundamente ocho horas completas` }
+          ]
+        }
+      ]
+    };
+
+    function capFirst(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+    }
+
+    function conjugateEnglishBeat(beat, tenseId, form) {
+      const { conn, s, p, v: vb, obj } = beat;
+      const is3s = p === `3s`;
+      const is1s = p === `1s`;
+      const bePres = is1s ? `am` : (is3s ? `is` : `are`);
+      const bePast = (is1s || is3s) ? `was` : `were`;
+      const havePres = is3s ? `has` : `have`;
+      const doPres = is3s ? `does` : `do`;
+
+      let core = ``;
+      const sCap = conn ? s : capFirst(s);
+      const sLow = (s === `I` || /^[A-Z]/.test(s) && p === `3s` && !s.startsWith(`My`) && !s.startsWith(`The`) && !s.startsWith(`A`) && !s.startsWith(`Her`) && !s.startsWith(`Our`) && !s.startsWith(`Their`)) ? s : (s === `I` ? `I` : s);
+
+      function build(aux, verbWord, tail) {
+        if (form === `aff`) return `${sCap} ${aux ? aux + ' ' : ''}${verbWord} ${tail}.`;
+        if (form === `neg`) return `${sCap} ${aux} not ${verbWord} ${tail}.`;
+        return `${capFirst(aux)} ${sLow} ${verbWord} ${tail}?`;
+      }
+
+      switch (tenseId) {
+        case `past_simple`:
+          if (form === `aff`) core = `${sCap} ${vb.past} ${obj}.`;
+          else core = build(`did`, vb.base, obj);
+          break;
+        case `past_cont`:
+          core = build(bePast, vb.ing, obj);
+          break;
+        case `past_perf`:
+          core = build(`had`, vb.pp, obj);
+          break;
+        case `past_perf_cont`:
+          core = form === `int` ? `Had ${sLow} been ${vb.ing} ${obj}?`
+            : `${sCap} had${form === `neg` ? ` not` : ``} been ${vb.ing} ${obj}.`;
+          break;
+        case `cond_perf`:
+          core = form === `int` ? `Would ${sLow} have ${vb.pp} ${obj}?`
+            : `${sCap} would${form === `neg` ? ` not` : ``} have ${vb.pp} ${obj}.`;
+          break;
+        case `cond_perf_cont`:
+          core = form === `int` ? `Would ${sLow} have been ${vb.ing} ${obj}?`
+            : `${sCap} would${form === `neg` ? ` not` : ``} have been ${vb.ing} ${obj}.`;
+          break;
+        case `pres_simple`:
+          if (form === `aff`) core = `${sCap} ${is3s ? vb.third : vb.base} ${obj}.`;
+          else core = build(doPres, vb.base, obj);
+          break;
+        case `pres_cont`:
+          core = build(bePres, vb.ing, obj);
+          break;
+        case `pres_perf`:
+          core = build(havePres, vb.pp, obj);
+          break;
+        case `pres_perf_cont`:
+          core = form === `int` ? `${capFirst(havePres)} ${sLow} been ${vb.ing} ${obj}?`
+            : `${sCap} ${havePres}${form === `neg` ? ` not` : ``} been ${vb.ing} ${obj}.`;
+          break;
+        case `cond_simple`:
+          core = build(`would`, vb.base, obj);
+          break;
+        case `fut_simple`:
+          core = build(`will`, vb.base, obj);
+          break;
+        case `fut_going`:
+          core = form === `int` ? `${capFirst(bePres)} ${sLow} going to ${vb.base} ${obj}?`
+            : `${sCap} ${bePres}${form === `neg` ? ` not` : ``} going to ${vb.base} ${obj}.`;
+          break;
+        case `fut_cont`:
+          core = form === `int` ? `Will ${sLow} be ${vb.ing} ${obj}?`
+            : `${sCap} will${form === `neg` ? ` not` : ``} be ${vb.ing} ${obj}.`;
+          break;
+        case `fut_perf`:
+          core = form === `int` ? `Will ${sLow} have ${vb.pp} ${obj}?`
+            : `${sCap} will${form === `neg` ? ` not` : ``} have ${vb.pp} ${obj}.`;
+          break;
+        case `fut_perf_cont`:
+          core = form === `int` ? `Will ${sLow} have been ${vb.ing} ${obj}?`
+            : `${sCap} will${form === `neg` ? ` not` : ``} have been ${vb.ing} ${obj}.`;
+          break;
+      }
+      return conn ? `${conn} ${core}` : core;
+    }
+
+    function conjugateSpanishBeat(beat, tenseId, form) {
+      const { esConn, esS, p, v: vb, esObj } = beat;
+      const forms = ES_VERBS[vb.es] || ES_VERBS[vb.base] || [vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base, vb.base];
+      const [inf, pres3s, pres3p, pres1s, pret3s, pret3p, pret1s, imp3s, imp3p, imp1s, fut3s, fut3p, fut1s, part, ger] = forms;
+
+      const idx = (p === `1s`) ? 2 : (p === `1p` || p === `3p`) ? 1 : 0; // 0:3s, 1:pl, 2:1s
+      const pres = p === `1p` ? inf.replace(/ar$/, `amos`).replace(/er$/, `emos`).replace(/ir$/, `imos`).replace(/irse$/, `imos`) : [pres3s, pres3p, pres1s][idx];
+      const pret = p === `1p` ? pret1s.replace(/é$/, `amos`).replace(/í$/, `imos`) : [pret3s, pret3p, pret1s][idx];
+      const imp = p === `1p` ? imp1s + `mos` : [imp3s, imp3p, imp1s][idx];
+      const fut = p === `1p` ? inf.replace(/se$/, ``) + `emos` : [fut3s, fut3p, fut1s][idx];
+      const cond = fut.replace(/á$/, `ía`).replace(/án$/, `ían`).replace(/é$/, `ía`).replace(/emos$/, `íamos`);
+
+      const haberPres = p === `1s` ? `he` : p === `1p` ? `hemos` : p === `3p` ? `han` : `ha`;
+      const haberImp = p === `1s` ? `había` : p === `1p` ? `habíamos` : p === `3p` ? `habían` : `había`;
+      const haberCond = p === `1s` ? `habría` : p === `1p` ? `habríamos` : p === `3p` ? `habrían` : `habría`;
+      const haberFut = p === `1s` ? `habré` : p === `1p` ? `habremos` : p === `3p` ? `habrán` : `habrá`;
+      const estarPres = p === `1s` ? `estoy` : p === `1p` ? `estamos` : p === `3p` ? `están` : `está`;
+      const estarImp = p === `1s` ? `estaba` : p === `1p` ? `estábamos` : p === `3p` ? `estaban` : `estaba`;
+      const irPres = p === `1s` ? `voy` : p === `1p` ? `vamos` : p === `3p` ? `van` : `va`;
+
+      let verbPhrase = pres;
+      switch (tenseId) {
+        case `past_simple`: verbPhrase = pret; break;
+        case `past_cont`: verbPhrase = `${estarImp} ${ger}`; break;
+        case `past_perf`: verbPhrase = `${haberImp} ${part}`; break;
+        case `past_perf_cont`: verbPhrase = `${haberImp} estado ${ger}`; break;
+        case `cond_perf`: verbPhrase = `${haberCond} ${part}`; break;
+        case `cond_perf_cont`: verbPhrase = `${haberCond} estado ${ger}`; break;
+        case `pres_simple`: verbPhrase = pres; break;
+        case `pres_cont`: verbPhrase = `${estarPres} ${ger}`; break;
+        case `pres_perf`: verbPhrase = `${haberPres} ${part}`; break;
+        case `pres_perf_cont`: verbPhrase = `${haberPres} estado ${ger}`; break;
+        case `cond_simple`: verbPhrase = cond; break;
+        case `fut_simple`: verbPhrase = fut; break;
+        case `fut_going`: verbPhrase = `${irPres} a ${inf.replace(/se$/, ``)}`; break;
+        case `fut_cont`: verbPhrase = `estará ${ger}`; if (p === `1s`) verbPhrase = `estaré ${ger}`; if (p === `1p`) verbPhrase = `estaremos ${ger}`; if (p === `3p`) verbPhrase = `estarán ${ger}`; break;
+        case `fut_perf`: verbPhrase = `${haberFut} ${part}`; break;
+        case `fut_perf_cont`: verbPhrase = `${haberFut} estado ${ger}`; break;
+      }
+
+      const negWord = form === `neg` ? `no ` : ``;
+      const subj = esConn ? esS : capFirst(esS);
+      if (form === `int`) {
+        const prefix = esConn ? `${esConn} ¿` : `¿`;
+        return `${prefix}${verbPhrase} ${esS} ${esObj}?`;
+      }
+      const line = `${subj} ${negWord}${verbPhrase} ${esObj}.`;
+      return esConn ? `${esConn} ${line}` : line;
+    }
+
+    // =========================================================================
+    // 5. BUILT-IN EN->ES TRANSLATOR FOR ANY CUSTOM TEXT
+    // =========================================================================
+    const EN_ES_DICT = {
+      i: `yo`, you: `tú`, he: `él`, she: `ella`, it: `eso`, we: `nosotros`, they: `ellos`,
+      my: `mi`, your: `tu`, his: `su`, her: `su`, our: `nuestro`, their: `su`,
+      the: `el/la`, a: `un/una`, an: `un/una`, this: `este`, that: `ese`, these: `estos`, those: `esos`,
+      and: `y`, but: `pero`, or: `o`, because: `porque`, if: `si`, when: `cuando`, while: `mientras`,
+      why: `por qué`, how: `cómo`, what: `qué`, where: `dónde`, who: `quién`,
+      is: `es/está`, are: `son/están`, am: `soy/estoy`, was: `fue/estaba`, were: `fueron/estaban`,
+      will: `(futuro)`, would: `(condicional)`, did: `(pasado)`, do: ``, does: ``, not: `no`,
+      have: `tener/haber`, has: `ha/tiene`, had: `había/tuvo`, been: `sido/estado`, going: `yendo`,
+      family: `familia`, gathers: `se reúne`, gather: `reunirse`, dinner: `cena`, every: `cada`, sunday: `domingo`,
+      grandma: `abuela`, arrives: `llega`, arrive: `llegar`, first: `primero`, with: `con`, fresh: `fresco`, bread: `pan`,
+      house: `casa`, full: `llena`, of: `de`, warm: `cálidas`, smiles: `sonrisas`,
+      tomato: `tomate`, turn: `se puso`, red: `rojo`, today: `hoy`, tells: `cuenta`, same: `mismo`, joke: `chiste`,
+      thinking: `pensando`, about: `sobre`, trying: `intentando`, drama: `drama`,
+      for: `para`, in: `en`, on: `en`, at: `en`, to: `a`, from: `de`, by: `por`,
+      time: `tiempo`, day: `día`, morning: `mañana`, night: `noche`, week: `semana`, year: `año`,
+      good: `bueno`, bad: `malo`, new: `nuevo`, old: `viejo`, happy: `feliz`, calm: `tranquilo`,
+      work: `trabajo`, study: `estudiar`, english: `inglés`, practice: `practicar`, voice: `voz`,
+      music: `música`, book: `libro`, food: `comida`, water: `agua`, coffee: `café`, tea: `té`,
+      walk: `caminar`, run: `correr`, sleep: `dormir`, eat: `comer`, drink: `beber`, read: `leer`, write: `escribir`,
+      speak: `hablar`, listen: `escuchar`, learn: `aprender`, love: `amar`, like: `gustar`, want: `querer`, need: `necesitar`,
+      make: `hacer`, take: `tomar`, give: `dar`, find: `encontrar`, tell: `decir`, ask: `preguntar`, help: `ayudar`,
+      always: `siempre`, never: `nunca`, often: `a menudo`, sometimes: `a veces`, now: `ahora`, here: `aquí`, there: `allá`,
+      very: `muy`, really: `realmente`, just: `solo`, only: `solamente`, more: `más`, much: `mucho`,
+      friend: `amigo`, friends: `amigos`, mother: `madre`, father: `padre`, child: `niño`, children: `niños`, dog: `perro`, cat: `gato`
+    };
+
+    const PHRASE_MAP = [
+      [/my family gathers for dinner every sunday/gi, `Mi familia se reúne para cenar cada domingo`],
+      [/my grandma arrives first with fresh bread/gi, `Mi abuela llega primero con pan fresco`],
+      [/the house is full of warm smiles/gi, `La casa está llena de sonrisas cálidas`],
+      [/why did the tomato turn red today/gi, `¿Por qué se puso rojo el tomate hoy?`],
+      [/my grandma tells the same joke every sunday/gi, `Mi abuela cuenta el mismo chiste cada domingo`],
+      [/going to/gi, `va a`],
+      [/every day/gi, `todos los días`],
+      [/right now/gi, `ahora mismo`],
+      [/in the morning/gi, `por la mañana`],
+      [/at night/gi, `por la noche`]
+    ];
+
+    function translateCustomSentence(enSentence) {
+      let s = enSentence.trim();
+      if (!s) return ``;
+      for (const [rx, es] of PHRASE_MAP) {
+        if (rx.test(s) && s.length < 75) {
+          return s.replace(rx, es);
+        }
+      }
+      const tokens = s.split(/(\s+|[.,!?;:])/);
+      const out = tokens.map(tok => {
+        if (!tok || /^\s+$/.test(tok) || /^[.,!?;:]$/.test(tok)) return tok;
+        const clean = tok.toLowerCase().replace(/[^a-z']/g, '');
+        if (EN_ES_DICT[clean] !== undefined) return EN_ES_DICT[clean];
+        return tok;
+      }).join('').replace(/\s+/g, ' ').trim();
+      return `Traducción aproximada: ${capFirst(out)}`;
+    }
+
+    // =========================================================================
+    // 6. APP STATE & PERSISTENCE (notebookAppApi + safe fallback)
+    // =========================================================================
+    const DAILY_GOAL_SEC = 600; // 10 minutes
+    let appState = {
+      sourceMode: `stories`,
+      theme: `everyday`,
+      tense: `pres_simple`,
+      polarity: `aff`,
+      variationIdx: 0,
+      customText: `My family gathers for dinner every Sunday. My grandma arrives first with fresh bread. The house is full of warm smiles. Why did the tomato turn red today?`,
+      showSpanish: true,
+      showInlineIpa: false,
+      speed: 0.95,
+      selectedVoiceURI: ``,
+      practiceSecondsToday: 0,
+      lastPracticeDate: new Date().toISOString().slice(0, 10),
+      streakDays: 0,
+      sessionsToday: 0,
+      accuracyHistory: []
+    };
+
+    let timerRunning = false;
+    let timerInterval = null;
+    let activeSentences = []; // [{ en, es }]
+    let currentInspectedWord = `click`;
+    let currentHardWords = [];
+    let isRecording = false;
+    let recognition = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let lastAudioBlobUrl = null;
+    let activeSpeechCancelled = false;
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Ignore host read errors gracefully
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      if (appState.lastPracticeDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        if (appState.lastPracticeDate === yesterday && appState.practiceSecondsToday >= DAILY_GOAL_SEC) {
+          appState.streakDays = (appState.streakDays || 0) + 1;
+        } else if (appState.lastPracticeDate !== yesterday) {
+          appState.streakDays = 0;
+        }
+        appState.practiceSecondsToday = 0;
+        appState.sessionsToday = 0;
+        appState.accuracyHistory = [];
+        appState.lastPracticeDate = today;
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            sourceMode: appState.sourceMode,
+            theme: appState.theme,
+            tense: appState.tense,
+            polarity: appState.polarity,
+            variationIdx: appState.variationIdx,
+            customText: appState.customText,
+            showSpanish: appState.showSpanish,
+            showInlineIpa: appState.showInlineIpa,
+            speed: appState.speed,
+            selectedVoiceURI: appState.selectedVoiceURI,
+            practiceSecondsToday: appState.practiceSecondsToday,
+            lastPracticeDate: appState.lastPracticeDate,
+            streakDays: appState.streakDays,
+            sessionsToday: appState.sessionsToday,
+            accuracyHistory: (appState.accuracyHistory || []).slice(-30)
+          });
+        }
+      } catch (e) {
+        // Graceful no-op
+      }
+    }
+
+    // =========================================================================
+    // 7. TIMER & STATS RENDERING
+    // =========================================================================
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById(`timer-display`);
+      const ring = document.getElementById(`goal-ring-fill`);
+      const badge = document.getElementById(`goal-badge`);
+      const streak = document.getElementById(`streak-badge`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      if (display) display.textContent = formatMMSS(appState.practiceSecondsToday);
+      const pct = Math.min(1, appState.practiceSecondsToday / DAILY_GOAL_SEC);
+      const circ = 150.8;
+      if (ring) {
+        ring.style.strokeDashoffset = String(circ * (1 - pct));
+        ring.classList.toggle(`done`, pct >= 1);
+      }
+      if (badge) {
+        if (pct >= 1) {
+          badge.textContent = `Meta de 10 min cumplida`;
+          badge.classList.add(`done`);
+        } else {
+          const rem = Math.ceil((DAILY_GOAL_SEC - appState.practiceSecondsToday) / 60);
+          badge.textContent = `Faltan ${rem} min`;
+          badge.classList.remove(`done`);
+        }
+      }
+      if (streak) {
+        const days = appState.streakDays + (pct >= 1 ? 1 : 0);
+        streak.textContent = `Racha: ${days} ${days === 1 ? `día` : `días`}`;
+      }
+      if (btn) btn.textContent = timerRunning ? `Pausar reloj` : `Iniciar reloj`;
+    }
+
+    function startTimerIfIdle() {
+      if (timerRunning) return;
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        appState.practiceSecondsToday += 1;
+        updateTimerUI();
+        if (appState.practiceSecondsToday % 10 === 0) saveState();
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        timerRunning = false;
+        clearInterval(timerInterval);
+        saveState();
+        updateTimerUI();
+      } else {
+        startTimerIfIdle();
+      }
+    }
+
+    function updateStatsUI() {
+      const sEl = document.getElementById(`stat-sessions`);
+      const aEl = document.getElementById(`stat-avg-acc`);
+      const hEl = document.getElementById(`history-summary`);
+      if (sEl) sEl.textContent = String(appState.sessionsToday || 0);
+      const hist = appState.accuracyHistory || [];
+      if (aEl) {
+        if (hist.length === 0) aEl.textContent = `—`;
+        else {
+          const avg = Math.round(hist.reduce((a, b) => a + b, 0) / hist.length);
+          aEl.textContent = `${avg}%`;
+        }
+      }
+      if (hEl) {
+        hEl.textContent = hist.length === 0
+          ? `Aún no hay intentos evaluados hoy. Escucha una historia y graba tu primer shadowing.`
+          : `Llevas ${hist.length} ${hist.length === 1 ? `intento evaluado` : `intentos evaluados`} hoy. Última precisión: ${hist[hist.length - 1]}%.`;
+      }
+    }
+
+    // =========================================================================
+    // 8. STORY, GRAMMAR & SENTENCE RENDERING
+    // =========================================================================
+    function populateControls() {
+      const tenseSel = document.getElementById(`select-tense`);
+      if (tenseSel) {
+        const groups = [`Pasado`, `Presente`, `Futuro`];
+        tenseSel.innerHTML = groups.map(g => {
+          const opts = TENSES.filter(t => t.group === g)
+            .map(t => `<option value="${t.id}">${t.name}</option>`).join(``);
+          return `<optgroup label="${g}">${opts}</optgroup>`;
+        }).join(``);
+        tenseSel.value = appState.tense;
+      }
+      const themeSel = document.getElementById(`select-theme`);
+      if (themeSel) themeSel.value = appState.theme;
+      const polSel = document.getElementById(`select-polarity`);
+      if (polSel) polSel.value = appState.polarity;
+      const customIn = document.getElementById(`custom-en-input`);
+      if (customIn) customIn.value = appState.customText;
+      const spSlider = document.getElementById(`speed-slider`);
+      const spNum = document.getElementById(`speed-number`);
+      const spLab = document.getElementById(`speed-label`);
+      if (spSlider) spSlider.value = String(appState.speed);
+      if (spNum) spNum.value = String(appState.speed);
+      if (spLab) spLab.textContent = `${Number(appState.speed).toFixed(2)}×`;
+    }
+
+    function renderGrammarCard() {
+      const t = TENSES.find(x => x.id === appState.tense) || TENSES[6];
+      const polLabel = appState.polarity === `aff` ? `Afirmativa` : appState.polarity === `neg` ? `Negativa` : `Interrogativa`;
+      const gName = document.getElementById(`grammar-name`);
+      const gTag = document.getElementById(`grammar-group-tag`);
+      const gUse = document.getElementById(`grammar-use`);
+      const gForm = document.getElementById(`grammar-formula`);
+      const gEx = document.getElementById(`grammar-example`);
+      if (gName) gName.textContent = `${t.name} · ${polLabel}`;
+      if (gTag) gTag.textContent = t.group;
+      if (gUse) gUse.textContent = t.use;
+      if (gForm) gForm.textContent = t.formulas[appState.polarity];
+      if (gEx) gEx.innerHTML = `<strong>Ejemplo guía British Council:</strong> <em>${t.bcExample[appState.polarity]}</em>`;
+    }
+
+    function buildActiveContent() {
+      const grammarPanel = document.getElementById(`grammar-panel`);
+      const storyControls = document.getElementById(`story-controls`);
+      const customControls = document.getElementById(`custom-controls`);
+      const tabStories = document.getElementById(`tab-stories`);
+      const tabCustom = document.getElementById(`tab-custom`);
+
+      const isCustom = appState.sourceMode === `custom`;
+      if (grammarPanel) grammarPanel.classList.toggle(`hidden`, isCustom);
+      if (storyControls) storyControls.classList.toggle(`hidden`, isCustom);
+      if (customControls) customControls.classList.toggle(`hidden`, !isCustom);
+      if (tabStories) {
+        tabStories.classList.toggle(`active`, !isCustom);
+        tabStories.setAttribute(`aria-selected`, String(!isCustom));
+      }
+      if (tabCustom) {
+        tabCustom.classList.toggle(`active`, isCustom);
+        tabCustom.setAttribute(`aria-selected`, String(isCustom));
+      }
+
+      const headingEl = document.getElementById(`story-heading`);
+      const themeLabEl = document.getElementById(`story-theme-label`);
+
+      if (!isCustom) {
+        renderGrammarCard();
+        const pool = STORIES[appState.theme] || STORIES.everyday;
+        const arc = pool[appState.variationIdx % pool.length];
+        activeSentences = arc.beats.map(b => ({
+          en: conjugateEnglishBeat(b, appState.tense, appState.polarity),
+          es: conjugateSpanishBeat(b, appState.tense, appState.polarity)
+        }));
+        const themeSel = document.getElementById(`select-theme`);
+        const themeName = themeSel && themeSel.selectedOptions[0] ? themeSel.selectedOptions[0].textContent : `Relato`;
+        if (themeLabEl) themeLabEl.textContent = `${themeName} · Historia coherente`;
+        if (headingEl) headingEl.innerHTML = arc.title;
+      } else {
+        const raw = (appState.customText || ``).trim();
+        const parts = raw ? raw.match(/[^.!?]+[.!?]*/g) || [raw] : [];
+        activeSentences = parts.map(p => p.trim()).filter(Boolean).map(en => ({
+          en,
+          es: translateCustomSentence(en)
+        }));
+        if (themeLabEl) themeLabEl.textContent = `Texto personalizado · Traducción e IPA automáticos`;
+        if (headingEl) headingEl.innerHTML = `Práctica con <strong>tu propio texto</strong>`;
+      }
+
+      renderSentences();
+    }
+
+    function renderSentences(wordEvaluations = null) {
+      const container = document.getElementById(`sentence-container`);
+      const wcEl = document.getElementById(`story-word-count`);
+      if (!container) return;
+
+      if (activeSentences.length === 0) {
+        container.innerHTML = `<div class="status-note warn">Escribe o pega un texto en inglés arriba y pulsa «Cargar texto en el estudio» para generar la fonética IPA y la traducción.</div>`;
+        if (wcEl) wcEl.textContent = `0 palabras`;
+        return;
+      }
+
+      let totalWords = 0;
+      let evalIdx = 0;
+
+      container.innerHTML = activeSentences.map((sent, sIdx) => {
+        const tokens = sent.en.split(/(\s+)/);
+        const wordHtml = tokens.map(tok => {
+          if (!tok || /^\s+$/.test(tok)) return tok;
+          const clean = tok.replace(/[^a-zA-Z']/g, '');
+          if (!clean) return tok;
+          totalWords += 1;
+          let cls = `word-btn`;
+          if (wordEvaluations && evalIdx < wordEvaluations.length) {
+            const st = wordEvaluations[evalIdx];
+            if (st === `ok`) cls += ` fb-ok`;
+            else if (st === `warn`) cls += ` fb-warn`;
+            else if (st === `bad`) cls += ` fb-bad`;
+            evalIdx += 1;
+          }
+          const safeArg = clean.replace(/'/g, ``);
+          return `<button type="button" class="${cls}" data-s="${sIdx}" data-w="${safeArg}" onclick="inspectWord('${safeArg}', this)">${tok}</button>`;
+        }).join(``);
+
+        const ipaLine = sent.en.split(/\s+/).map(w => {
+          const c = w.replace(/[^a-zA-Z']/g, '');
+          return c ? getWordIpaInfo(c).ipa : '';
+        }).filter(Boolean).join(` `);
+
+        return `
+          <article class="sentence-card" id="sent-card-${sIdx}">
+            <div class="sentence-top">
+              <div class="sentence-words">${wordHtml}</div>
+              <div class="sentence-actions">
+                <button type="button" class="icon-btn" title="Escuchar esta oración" onclick="playSingleSentence(${sIdx})">Escuchar</button>
+              </div>
+            </div>
+            <div class="sentence-ipa ${appState.showInlineIpa ? `` : `hidden`}">/${ipaLine}/</div>
+            <div class="sentence-es ${appState.showSpanish ? `` : `hidden`}">${sent.es}</div>
+          </article>
+        `;
+      }).join(``);
+
+      if (wcEl) wcEl.textContent = `${totalWords} palabras`;
+      const btnEs = document.getElementById(`btn-toggle-es`);
+      if (btnEs) btnEs.textContent = appState.showSpanish ? `Ocultar español` : `Mostrar español`;
+      const btnIpa = document.getElementById(`btn-toggle-ipa-lines`);
+      if (btnIpa) btnIpa.textContent = appState.showInlineIpa ? `Ocultar IPA en frases` : `Mostrar IPA en frases`;
+    }
+
+    // =========================================================================
+    // 9. FILTER & MODE HANDLERS
+    // =========================================================================
+    function switchSourceMode(mode) {
+      appState.sourceMode = mode;
+      buildActiveContent();
+      saveState();
+    }
+
+    function onFilterChange() {
+      const th = document.getElementById(`select-theme`);
+      const te = document.getElementById(`select-tense`);
+      const po = document.getElementById(`select-polarity`);
+      if (th) appState.theme = th.value;
+      if (te) appState.tense = te.value;
+      if (po) appState.polarity = po.value;
+      buildActiveContent();
+      saveState();
+    }
+
+    function nextStoryVariation() {
+      appState.variationIdx = (appState.variationIdx + 1) % 2;
+      buildActiveContent();
+      saveState();
+    }
+
+    function loadCustomText() {
+      const inp = document.getElementById(`custom-en-input`);
+      if (!inp) return;
+      appState.customText = inp.value;
+      appState.sourceMode = `custom`;
+      buildActiveContent();
+      saveState();
+    }
+
+    function loadSampleCustom() {
+      const sample = `My family gathers for dinner every Sunday. My grandma arrives first with fresh bread. The house is full of warm smiles. Why did the tomato turn red today?`;
+      const inp = document.getElementById(`custom-en-input`);
+      if (inp) inp.value = sample;
+      appState.customText = sample;
+      buildActiveContent();
+      saveState();
+    }
+
+    function toggleSpanish() {
+      appState.showSpanish = !appState.showSpanish;
+      renderSentences();
+      saveState();
+    }
+
+    function toggleInlineIpa() {
+      appState.showInlineIpa = !appState.showInlineIpa;
+      renderSentences();
+      saveState();
+    }
+
+    // =========================================================================
+    // 10. GENERAL AMERICAN IPA INSPECTOR & CHART REFERENCE
+    // =========================================================================
+    function inspectWord(word, btnEl) {
+      currentInspectedWord = word;
+      document.querySelectorAll(`.word-btn.selected`).forEach(el => el.classList.remove(`selected`));
+      if (btnEl) btnEl.classList.add(`selected`);
+
+      const { ipa, verified } = getWordIpaInfo(word);
+      const wEl = document.getElementById(`inspector-word`);
+      const iEl = document.getElementById(`inspector-ipa`);
+      const tEl = document.getElementById(`inspector-source-tag`);
+      const esEl = document.getElementById(`inspector-es-word`);
+      const grid = document.getElementById(`phoneme-breakdown`);
+
+      if (wEl) wEl.textContent = word;
+      if (iEl) iEl.textContent = `/${ipa}/`;
+      if (tEl) tEl.textContent = verified ? `American IPA verificado` : `Transcripción GA estimada`;
+      const esWord = EN_ES_DICT[word.toLowerCase()];
+      if (esEl) esEl.textContent = esWord ? `Significado frecuente: «${esWord}»` : `Haz clic en escuchar para oír la articulación americana.`;
+
+      if (grid) {
+        const phonemes = splitPhonemes(ipa);
+        grid.innerHTML = phonemes.map(sym => {
+          const info = PHONEME_INFO[sym] || { s: sym, code: `Sonido GA`, tip: `Pronuncia con fluidez americana.`, ex: word };
+          return `
+            <div class="phoneme-tile">
+              <span class="phoneme-sym">/${info.s}/</span>
+              <span class="phoneme-code">${info.code} · "${info.ex}"</span>
+              <span class="phoneme-tip">${info.tip}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function speakInspectedWord(rate) {
+      if (!currentInspectedWord) return;
+      startTimerIfIdle();
+      speakUtterance(currentInspectedWord, rate);
+    }
+
+    function renderIpaChartTab(tab) {
+      const body = document.getElementById(`ipa-chart-body`);
+      if (!body) return;
+      [`vowels`, `diphthongs`, `consonants`, `rules`].forEach(t => {
+        const el = document.getElementById(`ipa-tab-${t}`);
+        if (el) el.classList.toggle(`btn-primary`, t === tab);
+      });
+
+      if (tab === `rules`) {
+        body.innerHTML = `
+          <div style="display:grid; gap:var(--space-sm); font-size:0.875rem; color:var(--on-surface-variant);">
+            <div class="formula-box">
+              <strong>/ə/ vs. /ʌ/ (sin símbolo wedge)</strong>
+              <span>Siguiendo el American IPA Chart, /ʌ/ se representa como schwa acentuado <span class="formula-mono">/ˈə/</span> (ej. <em>someone</em> <span class="formula-mono">/ˈsəmˌwən/</span>, <em>dust</em> <span class="formula-mono">/dəst/</span>, <em>awesome</em> <span class="formula-mono">/ˈɔsəm/</span>).</span>
+            </div>
+            <div class="formula-box">
+              <strong>/ɹ/ vs. /r/ (R americana)</strong>
+              <span>Se usa el símbolo correcto <span class="formula-mono">/ɹ/</span> para la R prevocálica (ej. <em>rabbit</em> <span class="formula-mono">/ˈɹæbət/</span>), evitando la vibración española.</span>
+            </div>
+            <div class="formula-box">
+              <strong>/ɝ/ (vocal coloreada por R)</strong>
+              <span>Para palabras como <em>purple</em> <span class="formula-mono">/ˈpɝpəl/</span> o <em>nurse</em> <span class="formula-mono">/nɝs/</span>, la lengua se eleva hacia atrás mientras suena la vocal.</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const list = IPA_CHART[tab] || IPA_CHART.vowels;
+      body.innerHTML = `<div class="ipa-chip-grid">${list.map(item => `
+        <button type="button" class="ipa-chip" onclick="playIpaExample('${item.ex}', '${item.s}')">
+          <strong>/${item.s}/</strong>
+          <span>${item.ex}</span>
+          <small>${item.code}</small>
+        </button>
+      `).join(``)}</div>`;
+    }
+
+    function playIpaExample(word, sym) {
+      inspectWord(word, null);
+      speakUtterance(word, 0.85);
+      const info = PHONEME_INFO[sym];
+      if (info) showSpeechStatus(`Sonido /${sym}/ (${info.code}): ejemplo «${word}» ${info.ipa}`, `info`);
+    }
+
+    // =========================================================================
+    // 11. AUDIO DICTATION (Web SpeechSynthesis)
+    // =========================================================================
+    function populateVoices() {
+      const sel = document.getElementById(`select-voice`);
+      if (!sel || !(`speechSynthesis` in window)) return;
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(`en`));
+      if (voices.length === 0) {
+        sel.innerHTML = `<option value="">Voz predeterminada (en-US)</option>`;
+        return;
+      }
+      const usVoices = voices.filter(v => v.lang.toLowerCase().includes(`us`));
+      const list = usVoices.length > 0 ? usVoices : voices;
+      sel.innerHTML = list.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join(``);
+      if (appState.selectedVoiceURI && list.some(v => v.voiceURI === appState.selectedVoiceURI)) {
+        sel.value = appState.selectedVoiceURI;
+      } else if (list[0]) {
+        appState.selectedVoiceURI = list[0].voiceURI;
+      }
+    }
+
+    function onVoiceChange(uri) {
+      appState.selectedVoiceURI = uri;
+      saveState();
+    }
+
+    function syncSpeedFromSlider(val) {
+      appState.speed = Number(val);
+      const num = document.getElementById(`speed-number`);
+      const lab = document.getElementById(`speed-label`);
+      if (num) num.value = String(val);
+      if (lab) lab.textContent = `${Number(val).toFixed(2)}×`;
+      saveState();
+    }
+
+    function syncSpeedFromNumber(val) {
+      let n = Number(val);
+      if (Number.isNaN(n)) return;
+      n = Math.max(0.6, Math.min(1.4, n));
+      appState.speed = n;
+      const sl = document.getElementById(`speed-slider`);
+      const lab = document.getElementById(`speed-label`);
+      if (sl) sl.value = String(n);
+      if (lab) lab.textContent = `${n.toFixed(2)}×`;
+      saveState();
+    }
+
+    function speakUtterance(text, rate, onDone) {
+      if (!(`speechSynthesis` in window)) {
+        showSpeechStatus(`Tu navegador no admite síntesis de voz integrada. Puedes practicar leyendo las transcripciones IPA.`, `warn`);
+        if (onDone) onDone();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = `en-US`;
+      utt.rate = rate || appState.speed || 0.95;
+      const voices = window.speechSynthesis.getVoices();
+      const chosen = voices.find(v => v.voiceURI === appState.selectedVoiceURI) || voices.find(v => v.lang === `en-US`);
+      if (chosen) utt.voice = chosen;
+      utt.onend = () => { if (onDone) onDone(); };
+      utt.onerror = () => { if (onDone) onDone(); };
+      window.speechSynthesis.speak(utt);
+    }
+
+    function clearActiveSentenceHighlight() {
+      document.querySelectorAll(`.sentence-card.active-sentence`).forEach(el => el.classList.remove(`active-sentence`));
+    }
+
+    function playSingleSentence(sIdx) {
+      const sent = activeSentences[sIdx];
+      if (!sent) return;
+      activeSpeechCancelled = false;
+      startTimerIfIdle();
+      clearActiveSentenceHighlight();
+      const card = document.getElementById(`sent-card-${sIdx}`);
+      if (card) card.classList.add(`active-sentence`);
+      speakUtterance(sent.en, appState.speed, () => {
+        if (card) card.classList.remove(`active-sentence`);
+      });
+    }
+
+    function playFullText(shadowPauseMode) {
+      if (activeSentences.length === 0) return;
+      activeSpeechCancelled = false;
+      startTimerIfIdle();
+      let idx = 0;
+
+      function next() {
+        if (activeSpeechCancelled || idx >= activeSentences.length) {
+          clearActiveSentenceHighlight();
+          showSpeechStatus(shadowPauseMode ? `Ciclo de dictado por pausas finalizado.` : `Dictado completo finalizado.`, `ok`);
+          return;
+        }
+        clearActiveSentenceHighlight();
+        const card = document.getElementById(`sent-card-${idx}`);
+        if (card) card.classList.add(`active-sentence`);
+        showSpeechStatus(shadowPauseMode
+          ? `Frase ${idx + 1} de ${activeSentences.length}: escucha y repite durante la pausa…`
+          : `Reproduciendo frase ${idx + 1} de ${activeSentences.length}…`, `info`);
+
+        speakUtterance(activeSentences[idx].en, appState.speed, () => {
+          if (activeSpeechCancelled) return;
+          const pauseMs = shadowPauseMode ? Math.max(2200, activeSentences[idx].en.length * 65) : 320;
+          idx += 1;
+          setTimeout(next, pauseMs);
+        });
+      }
+      next();
+    }
+
+    function stopAudio() {
+      activeSpeechCancelled = true;
+      if (`speechSynthesis` in window) window.speechSynthesis.cancel();
+      clearActiveSentenceHighlight();
+      showSpeechStatus(`Audio detenido.`, `info`);
+    }
+
+    function showSpeechStatus(msg, tone) {
+      const box = document.getElementById(`speech-status`);
+      if (!box) return;
+      box.className = `status-note ${tone === `warn` ? `warn` : tone === `err` ? `err` : tone === `ok` ? `ok` : ``}`;
+      box.textContent = msg;
+      box.classList.remove(`hidden`);
+    }
+
+    // =========================================================================
+    // 12. MICROPHONE RECORDING + WORD-BY-WORD ALIGNMENT FEEDBACK
+    // =========================================================================
+    function toggleMicRecording() {
+      if (isRecording) {
+        stopMicRecording();
+      } else {
+        startMicRecording();
+      }
+    }
+
+    function startMicRecording() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showSpeechStatus(`Tu navegador no soporta Web Speech Recognition en vivo. Usa el campo «Simulador / respaldo manual» abajo para evaluar palabra por palabra.`, `warn`);
+        return;
+      }
+      stopAudio();
+      startTimerIfIdle();
+
+      isRecording = true;
+      const btn = document.getElementById(`btn-mic-toggle`);
+      if (btn) {
+        btn.textContent = `Detener grabación`;
+        btn.classList.remove(`btn-primary`);
+        btn.classList.add(`btn-danger`);
+      }
+
+      const tBox = document.getElementById(`transcript-box`);
+      if (tBox) tBox.textContent = `Escuchando en inglés (en-US)… lee en voz alta ahora.`;
+
+      // Optional audio recording for user playback
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+          if (!isRecording) { stream.getTracks().forEach(t => t.stop()); return; }
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            if (recordedChunks.length > 0) {
+              if (lastAudioBlobUrl) URL.revokeObjectURL(lastAudioBlobUrl);
+              const blob = new Blob(recordedChunks, { type: `audio/webm` });
+              lastAudioBlobUrl = URL.createObjectURL(blob);
+              const repBtn = document.getElementById(`btn-replay-mine`);
+              if (repBtn) repBtn.classList.remove(`hidden`);
+            }
+          };
+          mediaRecorder.start();
+        }).catch(() => {});
+      }
+
+      let finalTranscript = ``;
+      recognition = new SpeechRec();
+      recognition.lang = `en-US`;
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = event => {
+        let interim = ``;
+        for (let i = event.resultIndex; i < event.results.length; i += 1) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalTranscript += ` ` + piece;
+          else interim += ` ` + piece;
+        }
+        const combined = (finalTranscript + ` ` + interim).trim();
+        if (tBox) tBox.textContent = combined || `Escuchando…`;
+        if (combined) evaluateSpokenVsTarget(combined, false);
+      };
+
+      recognition.onerror = err => {
+        showSpeechStatus(`Error de micrófono (${err.error || `permiso denegado`}). Verifica permisos o usa el simulador manual.`, `err`);
+        stopMicRecording(true);
+      };
+
+      recognition.onend = () => {
+        if (isRecording) stopMicRecording();
+      };
+
+      recognition.start();
+      showSpeechStatus(`Micrófono activo: repite la historia en voz alta.`, `info`);
+    }
+
+    function stopMicRecording(skipEval = false) {
+      isRecording = false;
+      const btn = document.getElementById(`btn-mic-toggle`);
+      if (btn) {
+        btn.textContent = `Grabar mi voz (Micrófono)`;
+        btn.classList.remove(`btn-danger`);
+        btn.classList.add(`btn-primary`);
+      }
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+        recognition = null;
+      }
+      if (mediaRecorder && mediaRecorder.state !== `inactive`) {
+        try { mediaRecorder.stop(); } catch (e) {}
+      }
+      const tBox = document.getElementById(`transcript-box`);
+      if (!skipEval && tBox && tBox.textContent && !tBox.textContent.startsWith(`Escuchando`) && !tBox.textContent.startsWith(`Pulsa`)) {
+        evaluateSpokenVsTarget(tBox.textContent, true);
+        showSpeechStatus(`Evaluación completada. Haz clic en cualquier palabra marcada en rojo o ámbar para ver su IPA y escucharla.`, `ok`);
+      }
+    }
+
+    function playMyRecording() {
+      if (!lastAudioBlobUrl) return;
+      const audio = new Audio(lastAudioBlobUrl);
+      audio.play();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+      for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+      for (let i = 1; i <= m; i += 1) {
+        for (let j = 1; j <= n; j += 1) {
+          dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function evaluateManualText() {
+      const inp = document.getElementById(`manual-spoken-input`);
+      if (!inp || !inp.value.trim()) {
+        showSpeechStatus(`Escribe una frase en el campo manual antes de evaluar.`, `warn`);
+        return;
+      }
+      const tBox = document.getElementById(`transcript-box`);
+      if (tBox) tBox.textContent = inp.value.trim();
+      startTimerIfIdle();
+      evaluateSpokenVsTarget(inp.value.trim(), true);
+      showSpeechStatus(`Texto evaluado palabra por palabra.`, `ok`);
+    }
+
+    function evaluateSpokenVsTarget(spokenText, commitSession) {
+      const targetWords = activeSentences
+        .map(s => s.en)
+        .join(` `)
+        .split(/\s+/)
+        .map(w => w.toLowerCase().replace(/[^a-z']/g, ''))
+        .filter(Boolean);
+
+      const spokenWords = spokenText
+        .split(/\s+/)
+        .map(w => w.toLowerCase().replace(/[^a-z']/g, ''))
+        .filter(Boolean);
+
+      if (targetWords.length === 0) return;
+
+      // Sequence alignment DP (allows skips/insertions without shifting remaining words)
+      const T = targetWords.length;
+      const S = spokenWords.length;
+      const dp = Array.from({ length: T + 1 }, () => Array(S + 1).fill(0));
+      for (let i = 1; i <= T; i += 1) {
+        for (let j = 1; j <= S; j += 1) {
+          const dist = levenshtein(targetWords[i - 1], spokenWords[j - 1]);
+          const sim = targetWords[i - 1] === spokenWords[j - 1] ? 2 : (dist <= 1 && targetWords[i - 1].length > 2 ? 1 : -1);
+          dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + sim);
+        }
+      }
+
+      const statuses = Array(T).fill(`bad`);
+      let i = T, j = S;
+      while (i > 0 && j > 0) {
+        const dist = levenshtein(targetWords[i - 1], spokenWords[j - 1]);
+        const exact = targetWords[i - 1] === spokenWords[j - 1];
+        const near = !exact && dist <= 1 && targetWords[i - 1].length > 2;
+        if ((exact || near) && dp[i][j] === dp[i - 1][j - 1] + (exact ? 2 : 1)) {
+          statuses[i - 1] = exact ? `ok` : `warn`;
+          i -= 1; j -= 1;
+        } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+          i -= 1;
+        } else {
+          j -= 1;
+        }
+      }
+
+      let points = 0;
+      currentHardWords = [];
+      statuses.forEach((st, idx) => {
+        if (st === `ok`) points += 1;
+        else if (st === `warn`) { points += 0.5; currentHardWords.push(targetWords[idx]); }
+        else currentHardWords.push(targetWords[idx]);
+      });
+
+      const pct = Math.round((points / T) * 100);
+      const scoreEl = document.getElementById(`accuracy-score`);
+      if (scoreEl) scoreEl.textContent = `${pct}% (${statuses.filter(x => x === `ok`).length}/${T})`;
+
+      const drillBtn = document.getElementById(`btn-drill-hard`);
+      if (drillBtn) drillBtn.classList.toggle(`hidden`, currentHardWords.length === 0);
+
+      renderSentences(statuses);
+
+      if (commitSession) {
+        appState.sessionsToday = (appState.sessionsToday || 0) + 1;
+        appState.accuracyHistory = [...(appState.accuracyHistory || []), pct];
+        updateStatsUI();
+        saveState();
+      }
+    }
+
+    function listenHardWords() {
+      const unique = [...new Set(currentHardWords)].slice(0, 10);
+      if (unique.length === 0) return;
+      inspectWord(unique[0], null);
+      speakUtterance(unique.join(`, `), 0.72);
+      showSpeechStatus(`Repasando despacio: ${unique.join(`, `)}`, `info`);
+    }
+
+    // =========================================================================
+    // 13. EXPORT & INLINE TWO-STEP RESET
+    // =========================================================================
+    function exportProgress() {
+      const lines = [
+        `Estudio de Shadowing en Inglés — Resumen`,
+        `Fecha: ${appState.lastPracticeDate}`,
+        `Tiempo practicado hoy: ${formatMMSS(appState.practiceSecondsToday)} (Meta: 10:00)`,
+        `Racha: ${appState.streakDays} días`,
+        `Sesiones evaluadas hoy: ${appState.sessionsToday}`,
+        `Historial de precisión (%): ${(appState.accuracyHistory || []).join(`, `) || `Sin datos`}`,
+        ``,
+        `Historia activa:`,
+        ...activeSentences.map(s => `- ${s.en}\n  ES: ${s.es}`)
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `shadowing-resumen-${appState.lastPracticeDate}.txt`
+        });
+      } else {
+        const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `shadowing-resumen-${appState.lastPracticeDate}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function handleReset(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar`;
+      timerRunning = false;
+      clearInterval(timerInterval);
+      appState.practiceSecondsToday = 0;
+      appState.sessionsToday = 0;
+      appState.accuracyHistory = [];
+      updateTimerUI();
+      updateStatsUI();
+      renderSentences();
+      saveState();
+      showSpeechStatus(`Progreso del día reiniciado.`, `info`);
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadSavedState();
+      populateControls();
+      buildActiveContent();
+      renderIpaChartTab(`vowels`);
+      inspectWord(`grandma`, null);
+      updateTimerUI();
+      updateStatsUI();
+
+      if (`speechSynthesis` in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
